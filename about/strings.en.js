@@ -3,7 +3,8 @@ window.App.i18n.register({
   "about": {
     "pageTitle": "Ludia — About the app",
     "heading": "About the app",
-    "backToCover": "Teclatlon menu",
+    "backToCover": "Menu",
+    "backHome": "Menu",
     "tagline": "Adapted games, at your own pace.",
     "lead1": "Ludia is a ",
     "leadStrong": "web app of games with visual rules",
@@ -35,7 +36,7 @@ window.App.i18n.register({
     "techTitle": "How it is built",
     "techIntro1": "Ludia is a ",
     "techIntroStrong": "installable web app (PWA)",
-    "techIntro2": " that is part of the Apptonomia suite. It has hidden routes for families, professionals and maintenance.",
+    "techIntro2": " that is part of the Apptonomia suite.",
     "techItem1Label": "No server of its own",
     "techItem1Text": "the app is a set of files served by static hosting. No backend, no databases, no API of its own.",
     "techItem2Label": "Works offline",
