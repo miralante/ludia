@@ -1,11 +1,11 @@
 'use strict';
 /* ============================================================
-   Ludia: scripts/check.js
+   Ludia: scripts/checks/check.js
    Structural check with no dependencies (plain Node only).
-   Usage: node scripts/check.js
+   Usage: node scripts/checks/check.js
 
    Shared rules (Cloudflare limits, CSP quoting, inline scripts, the
-   zero-mention rule, per-file size) come from scripts/check-common.js.
+   zero-mention rule, per-file size) come from scripts/checks/check-common.js.
    The check also runs the engine and content tests: test-chess.js,
    test-minigames.js and test-ludia.js.
 
@@ -41,7 +41,7 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 const common = require('./check-common.js');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const report = common.newReport();
 const check = (condition, text) => {
   report.checks++;
@@ -65,7 +65,7 @@ files.filter((f) => /\.(js|cjs)$/.test(f)).forEach((file) => {
 });
 
 /* 2. Required files */
-const REQUIRED = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'README.es.md', 'LICENSE', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'SECURITY.md', 'SECURITY.es.md', 'CI-CD.md', '_headers', '.assetsignore', 'wrangler.toml', '404.html', 'index.html', 'app.js', 'data.js', 'chess.js', 'minigames.js', 'manifest.json', 'sw.js', 'scripts/check-version-bump.js', '.github/workflows/validate.yml', 'doc/en/index.md', 'doc/es/indice.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
+const REQUIRED = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'README.es.md', 'LICENSE', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'SECURITY.md', 'SECURITY.es.md', 'CI-CD.md', '_headers', '.assetsignore', 'wrangler.toml', '404.html', 'index.html', 'app.js', 'data.js', 'chess.js', 'minigames.js', 'manifest.json', 'sw.js', 'scripts/checks/check-version-bump.js', '.github/workflows/validate.yml', 'doc/en/index.md', 'doc/es/indice.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
 REQUIRED.forEach((file) => check(exists(file), 'Missing ' + file));
 
 /* 3. es/en dictionaries: the same keys, placeholders and no empty values */
@@ -92,7 +92,7 @@ for (const key of keys) {
 }
 
 /* 4. Lessons and mini-games (the engine's content contract) */
-const lessons = require('../data.js');
+const lessons = require('../../data.js');
 check(lessons.length === 14, '14 lessons required');
 const ids = new Set();
 for (const lesson of lessons) {
@@ -119,7 +119,7 @@ for (const lesson of lessons) {
   }
 }
 check(lessons.flatMap((l) => l.exercises).length === 29, '29 exercises required');
-const miniCatalog = require('../minigames.js').catalog;
+const miniCatalog = require('../../minigames.js').catalog;
 check(miniCatalog.length === 12, '12 mini-games required');
 for (const challenge of miniCatalog) {
   check(!ids.has(challenge.id), 'Duplicate mini-game ' + challenge.id);

@@ -15,15 +15,40 @@ It is an independent sibling in Apptonomia. Read `doc/en/spec.md` (Spanish mirro
 for architecture. Follow the suite's `../apptonomia/doc/en/guia-de-cumplimiento.md`
 and new-sibling recipe. This file is the operational source of truth.
 
+## Scripts layout (suite-wide)
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit in apptonomia) are app-specific.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
+`scripts/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
+
 ## Workflow
 
 - Inspect git status and recent history before edits. Preserve existing changes.
 - Vanilla HTML/CSS/JavaScript, zero runtime dependencies, no bundler or install step.
 - All visible strings and curriculum text have Spanish and English parity.
-- Run `node scripts/check.js`; it includes engine and content regression tests.
-- Run `node scripts/check-version-bump.js` when changing cached files.
-- Before pushing, run `npm run test:ui`, `node scripts/smoke-sw.js`, and
-  `node scripts/check-version-bump.js`; do not push if any required check fails.
+- Run `node scripts/checks/check.js`; it includes engine and content regression tests.
+- Run `node scripts/checks/check-version-bump.js` when changing cached files.
+- Before pushing, run `npm run test:ui`, `node scripts/checks/smoke-sw.js`, and
+  `node scripts/checks/check-version-bump.js`; do not push if any required check fails.
 - Increment `sw.js` VERSION (`ludia-vN`) whenever a shipped file changes after release.
 - Use only `ludia:` localStorage keys. Never clear other apps' data.
 - Keep this sibling independently shippable: no runtime imports from siblings.

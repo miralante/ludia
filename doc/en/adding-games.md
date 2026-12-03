@@ -32,10 +32,10 @@ Tetris, sudoku, domino or checkers files as examples. No build step is involved.
    phase links, progress, settings and save slots then appear automatically.
 7. List every runtime file in `sw.js` and increment its `ludia-vN` version.
    This cache prefix deliberately preserves the original app's upgrade path.
-8. Add meaningful engine and curriculum tests to `scripts/test-ludia.js` and UI
-   actions to `scripts/test-ludia-browser.cjs`. Cover legal and illegal moves,
+8. Add meaningful engine and curriculum tests to `scripts/checks/test-ludia.js` and UI
+   actions to `scripts/browser/test-ludia-browser.cjs`. Cover legal and illegal moves,
    full endings, deterministic restoration, keyboard/touch, ES/EN and narrow
-   widths. Run `node scripts/check.js` and the version-bump check.
+   widths. Run `node scripts/checks/check.js` and the version-bump check.
 
 Do not put DOM, timers, storage, sound or unseeded randomness in engines. Keep
 timers in the UI and cancel them on navigation, pause, hidden tabs and reset.

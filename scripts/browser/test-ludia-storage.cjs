@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),vm=require('node:vm');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
-const G=require('../games/shared.js');for(const id of ['tic-tac-toe','connect-four','battleship','sudoku','tetris','domino','checkers'])require('../games/'+id+'.js');
+const G=require('../../games/shared.js');for(const id of ['tic-tac-toe','connect-four','battleship','sudoku','tetris','domino','checkers'])require('../../games'+id+'.js');
 const url=process.env.LUDIA_TEST_URL||'http://127.0.0.1:8080/';
 (async()=>{
  const browser=await chromium.launch({headless:true}),context=await browser.newContext({locale:'es-ES'}),page=await context.newPage(),errors=[],external=[];
@@ -9,7 +9,7 @@ const url=process.env.LUDIA_TEST_URL||'http://127.0.0.1:8080/';
  const go=async hash=>{await page.goto(url+'#'+hash);await page.locator('main h1').waitFor();};
  try{
   await go('home');await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  const files=fs.readFileSync(path.resolve(__dirname,'../sw.js'),'utf8').match(/var ARCHIVOS = \[([\s\S]*?)\];/)[1];const expected=JSON.parse('['+files+']');
+  const files=fs.readFileSync(path.resolve(__dirname, '..', '..', 'sw.js'),'utf8').match(/var ARCHIVOS = \[([\s\S]*?)\];/)[1];const expected=JSON.parse('['+files+']');
   const cached=await page.evaluate(async()=>{const name=(await caches.keys()).find(k=>k.startsWith('ludia-v'));return(await(await caches.open(name)).keys()).map(r=>new URL(r.url).pathname);});
   for(const asset of expected)assert.ok(cached.includes(new URL(asset,url).pathname),'Uncached '+asset);
   await context.setOffline(true);await go('home');assert.equal(await page.locator('.game-card').count(),8);
@@ -29,7 +29,7 @@ const url=process.env.LUDIA_TEST_URL||'http://127.0.0.1:8080/';
   for(const id of ['tic-tac-toe','sudoku']){await go('ludia/'+id+'/play');assert.equal(await page.locator('a[href="#ludia/'+id+'/match"]').count(),0);}
   console.log('âœ“ Cancelled/confirmed scoped reset and invalid histories');
   const blocked=await browser.newContext({locale:'es-ES'});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError');}}));const bp=await blocked.newPage();await bp.goto(url+'#ludia/tic-tac-toe/play');await bp.locator('#ludia-setup button[type=submit]').click();await bp.locator('[data-cell="4"]').click();assert.equal(await bp.locator('#storage-notice').isVisible(),true);await blocked.close();
-  const direct=await browser.newPage();await direct.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/'));assert.equal(await direct.locator('.game-card').count(),8);await direct.locator('a[href="#ludia/sudoku"]').click();await direct.locator('a[href="#ludia/sudoku/play"]').click();await direct.locator('#ludia-setup button[type=submit]').click();await direct.locator('.board-sudoku').waitFor();
+  const direct=await browser.newPage();await direct.goto('file:///'+path.resolve(__dirname, '..', '..', 'index.html').replace(/\\/g,'/'));assert.equal(await direct.locator('.game-card').count(),8);await direct.locator('a[href="#ludia/sudoku"]').click();await direct.locator('a[href="#ludia/sudoku/play"]').click();await direct.locator('#ludia-setup button[type=submit]').click();await direct.locator('.board-sudoku').waitFor();
   console.log('âœ“ Blocked storage and direct-file play');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  }finally{await browser.close();}

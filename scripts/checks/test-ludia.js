@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
-const G = require('../games/shared.js');
-const tic = require('../games/tic-tac-toe.js');
+const G = require('../../games/shared.js');
+const tic = require('../../games/tic-tac-toe.js');
 let count = 0;
 function check(value, message) { assert.ok(value, message); count++; }
 function play(g, s, actions) { for (const a of actions) { const n = g.move(s, a); check(n, g.id + ': legal action ' + JSON.stringify(a)); s = n; } return s; }
@@ -17,7 +17,7 @@ function neverLoses(s) {
   else for (const a of tic.actions(s)) neverLoses(tic.move(s, a));
 }
 neverLoses(tic.init());
-const four=require('../games/connect-four.js'),sea=require('../games/battleship.js'),sudoku=require('../games/sudoku.js');
+const four=require('../../games/connect-four.js'),sea=require('../../games/battleship.js'),sudoku=require('../../games/sudoku.js');
 s=play(four,four.init(),[0,6,1,6,2,5,3].map(col=>({col})));check(four.status(s).winner===1,'Four horizontally wins');
 s=play(four,four.init(),[0,1,0,1,0,2].map(col=>({col})));check(four.hint(s).col===0,'Four AI finishes a vertical win');
 s=play(four,four.init(),[0,0,0,0,0,0].map(col=>({col})));check(!four.move(s,{col:0}),'Full column rejected');
@@ -32,7 +32,7 @@ for(const size of [4,6])for(let seed=1;seed<=20;seed++){
   const fixed=s.givens.findIndex(Boolean);check(!sudoku.move(s,{type:'set',at:fixed,value:0}),'Clues cannot be erased');
   while(!sudoku.status(s).ended){const action=sudoku.hint(s);check(action,'Unfinished puzzle has a hint');s=sudoku.move(s,action);check(s,'Sudoku hint is legal');}check(sudoku.conflicts(s).length===0,'Completed sudoku respects every unit');
 }
-const tetris=require('../games/tetris.js'),domino=require('../games/domino.js'),checkers=require('../games/checkers.js');
+const tetris=require('../../games/tetris.js'),domino=require('../../games/domino.js'),checkers=require('../../games/checkers.js');
 for(let seed=1;seed<=12;seed++){
   s=tetris.init({goal:0},seed);check(new Set([s.piece.type,...s.queue.slice(0,6)]).size===7,'Tetris bag contains all seven pieces');
   const held=tetris.move(s,{type:'hold'});check(held.hold===s.piece.type&&!tetris.move(held,{type:'hold'}),'Hold limited to once per placement');
@@ -54,12 +54,12 @@ s=draughts([[28,2],[35,3],[1,3]]);check(checkers.move(s,{from:28,to:42}),'A king
 s=draughts([[42,1],[35,3]]);s=checkers.move(s,{from:42,to:28});check(checkers.status(s).winner===1,'Last capture wins');
 s=draughts([[56,2],[7,4]]);s.quiet=80;check(checkers.status(s).ended&&checkers.status(s).winner===0,'80 quiet plies draw');s.quiet=0;s.history=[checkers.key(s),checkers.key(s),checkers.key(s)];check(checkers.status(s).ended,'Threefold position draws');
 for(let seed=1;seed<=6;seed++){s=checkers.init({setup:'few'});let moves=0,rng=G.random(seed);while(!checkers.status(s).ended&&moves<350){const legal=checkers.actions(s);s=checkers.move(s,legal[Math.floor(rng()*legal.length)]);check(s,'Every generated checkers move is accepted');moves++;}check(checkers.status(s).ended,'Reduced checkers match terminates');}
-require('../games/curriculum.js');require('../games/sudoku-content.js');require('../games/tetris-content.js');require('../games/domino-content.js');require('../games/checkers-content.js');
+require('../../games/curriculum.js');require('../../games/sudoku-content.js');require('../../games/tetris-content.js');require('../../games/domino-content.js');require('../../games/checkers-content.js');
 for(const g of G.catalog){check(g.lessons.length>=8,g.id+' has a complete curriculum');for(const l of g.lessons){for(const key of ['title','body','prompt','hint'])check(Array.isArray(l[key])&&l[key].length===2&&l[key].every(Boolean),g.id+'/'+l.id+' bilingual '+key);if(l.kind==='board'){const next=g.move(l.setup,l.solution);check(next&&l.accept(l.solution,next,l.setup),g.id+'/'+l.id+' demonstrable solution');}else check(l.options[l.answer],g.id+'/'+l.id+' valid answer');}}
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const sandbox={window:{LudiaGames:G,addEventListener(){}},document:{addEventListener(){}},location:{hash:''}};
-for(const file of ['ui-strings','views','sudoku-view','tetris-view','domino-view','checkers-view'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../games/'+file+'.js'),'utf8'),sandbox);
+for(const file of ['ui-strings','views','sudoku-view','tetris-view','domino-view','checkers-view'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../games/'+file+'.js'),'utf8'),sandbox);
 const dictionary=sandbox.window.LudiaCopy;
 for(const [key,pair]of Object.entries(dictionary)){check(Array.isArray(pair)&&pair.length===2&&pair.every(v=>typeof v==='string'&&v.length),'Bilingual UI key '+key);const markers=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort().join();check(markers(pair[0])===markers(pair[1]),'UI placeholder parity '+key);}
-for(const file of ['ludia.js',...['views','sudoku-view','tetris-view','domino-view','checkers-view'].map(f=>'games/'+f+'.js')]){const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');for(const match of source.matchAll(/\bt\(['"]([\w-]+)['"]\s*[,)]/g))check(dictionary[match[1]],'Known UI copy '+file+': '+match[1]);}
+for(const file of ['ludia.js',...['views','sudoku-view','tetris-view','domino-view','checkers-view'].map(f=>'games/'+f+'.js')]){const source=fs.readFileSync(path.join(__dirname, '..', '..', file),'utf8');for(const match of source.matchAll(/\bt\(['"]([\w-]+)['"]\s*[,)]/g))check(dictionary[match[1]],'Known UI copy '+file+': '+match[1]);}
 console.log('Ludia: ' + count + ' engine, curriculum and translation checks passed.');

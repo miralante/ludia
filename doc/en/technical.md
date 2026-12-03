@@ -49,7 +49,7 @@ opening works; the service worker requires HTTPS or localhost.
 | assets/js/core.js | Translation, scoped storage and game sounds |
 | chess.js | Pure rules functions without DOM or storage |
 | sw.js | Full precache, version and cache isolation |
-| scripts/check.js | Structural checks and content/engine regressions |
+| scripts/checks/check.js | Structural checks and content/engine regressions |
 
 ## Rules and state
 
@@ -91,14 +91,14 @@ Home/End, Enter/Space and Escape. Select-list alternative with ≥48px controls 
 small squares. Visible navigation, restored dialog focus and brief live announcements.
 Real screen-reader and learner review is still required beyond automated tests.
 
-`node scripts/check.js` checks syntax, structure, translations/placeholders,
+`node scripts/checks/check.js` checks syntax, structure, translations/placeholders,
 cache/disk parity, public terminology, configuration, rules and lesson regressions.
-`node scripts/test-browser.cjs` is optional QA with an already available Playwright
+`node scripts/browser/test-browser.cjs` is optional QA with an already available Playwright
 module specified by `PLAYWRIGHT_MODULE_PATH`. No product dependency or repository
 package install is needed. Serve 127.0.0.1:8080 before running it.
 
-For metadata, edit app.config.json and run scripts/build-head.js and
-scripts/build-llms-txt.js. This is maintenance, not a build needed to run the app.
+For metadata, edit app.config.json and run scripts/build/build-head.js and
+scripts/build/build-llms-txt.js. This is maintenance, not a build needed to run the app.
 See CI-CD.md for deployment and caching.
 
 ## Mini-games
@@ -109,8 +109,8 @@ search computes hints from the current state. Check challenges delegate to
 `chess.js`; movement training does not require kings. `app.js` keeps the transient
 state and undo history in memory. `ludia:progress.minigames` only saves completed
 goals. Loading accepts older progress without that field; reset also removes goals.
-`scripts/test-minigames.js` checks all 178 reachable positions remain solvable.
-`scripts/test-minigames-browser.cjs` covers all 12 challenges, navigation, lists,
+`scripts/checks/test-minigames.js` checks all 178 reachable positions remain solvable.
+`scripts/browser/test-minigames-browser.cjs` covers all 12 challenges, navigation, lists,
 languages, screen sizes and offline use.
 
 ## Compact application header

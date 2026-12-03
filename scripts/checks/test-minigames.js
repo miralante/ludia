@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const M = require('../minigames.js'), C = require('../chess.js');
+const M = require('../../minigames.js'), C = require('../../chess.js');
 const at = C.index;
 const destinations = (state, square) => M.moves(state, at(square)).map(m => C.square(m.to));
 const chess = state => ({ board: state.board, turn: 'w', castling: '', ep: -1, halfmove: 0, fullmove: 1 });
