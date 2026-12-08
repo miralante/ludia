@@ -52,7 +52,7 @@
    Shared header and footer of every suite app, styles. ONE definition for the
    whole suite. Canonical source: apptonomia/scripts/suite/suite-chrome.css. The
    block between the markers is copied byte for byte into the app's shared
-   stylesheet by apptonomia/scripts/sync-suite-chrome.js. Never edit a copy by hand.
+   stylesheet by apptonomia/scripts/suite/sync-suite-chrome.js. Never edit a copy by hand.
 
    The header row reads left to right: brand (logo, name, byline), the activity
    block of a subpage (back link, icon, title) in the centre, then the controls
@@ -65,6 +65,21 @@
   align-items: center;
   gap: 8px;
   padding-block: 4px;
+}
+
+/* The app's own colour, resolved once for the whole header. The filled buttons
+   (the "← Menú" button and the back link) are painted with the brand slot the
+   app sets: --accent, the name the suite uses for it. The ink on that fill is
+   --color-on-accent, so a light accent in the dark theme keeps a dark ink.
+   Both names are English: a token of the app's own palette is named in the
+   language of the code, not in Spanish. An app that sets no brand slot gets a
+   neutral outline button that inherits the page's own ink: never the colour
+   of another app. */
+.suite-chrome-menu,
+.back-link {
+  --suite-brand-fill: var(--accent, transparent);
+  --suite-brand-line: var(--accent, currentColor);
+  --suite-brand-ink: var(--color-on-accent, currentColor);
 }
 
 .suite-chrome-brand {
@@ -120,9 +135,11 @@
    wraps inside its own space instead of dropping under the back link. */
 .suite-chrome-activity {
   display: flex;
-  /* auto, not 0: with a 0 basis the block shrinks to nothing when the row is full, and the
-     title overlaps the controls. Auto keeps its own width and wraps to its own row instead. */
-  flex: 1 1 auto;
+  /* 0 basis: the block takes the room left beside the controls, so a long title wraps on the
+     left inside its own space and the stars and the gear keep the first row. min-width keeps
+     the title from being squeezed to nothing when the row is full. */
+  flex: 1 1 0;
+  min-width: min(100%, 12rem);
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
@@ -133,8 +150,22 @@
 
 .suite-chrome-activity .back-link { flex: none; }
 
-/* An activity icon sits inside the title, before the text, so every title starts at the same x. */
-.suite-chrome-activity h1 .activity-icon { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -0.25em; margin-inline-end: 0.2em; }
+/* The title's icon (data-suite-icon): one size in every app, beside the heading. */
+.suite-chrome-title-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--texto-grande, 1.5rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+.suite-chrome-title-icon > * { width: 1.4em; height: 1.4em; }
+
+/* An activity icon floats at the start of the title; the text wraps beside it onto more
+   lines, left-aligned, inside the space the title has (it never pushes the controls). */
+.suite-chrome-activity h1 .activity-icon { display: inline-block; float: inline-start; width: 1.4em; height: 1.4em; margin-inline-end: 0.2em; }
 
 .suite-chrome-activity h1 {
   margin: 0;
@@ -143,7 +174,11 @@
   text-align: start;
   font-size: var(--texto-grande, 1.5rem);
   line-height: 1.2;
-  color: var(--accent, var(--acento, inherit));
+  color: var(--accent, inherit);
+  /* The title may start with an emoji (the activity's picto). The text font has no
+     colour emoji glyphs, so the emoji fonts are listed after it: otherwise the picto
+     can render as a blank square. */
+  font-family: var(--fuente), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
 }
 
 /* The back link of a subpage: a bordered button, the same in every suite app.
@@ -158,9 +193,9 @@
   min-height: var(--button-min, var(--boton-min, var(--tocable, 44px)));
   padding: 6px 16px;
   border-radius: var(--radius, var(--radio, 12px));
-  background: var(--accent, var(--acento, #1B6CA8));
-  border: 2px solid var(--accent, var(--acento, #1B6CA8));
-  color: var(--color-on-accent, #FFFFFF);
+  background: var(--suite-brand-fill);
+  border: 2px solid var(--suite-brand-line);
+  color: var(--suite-brand-ink);
   font-size: var(--text-small, var(--texto-pequeno, var(--texto-300, 1rem)));
   font-weight: 700;
   text-decoration: none;
@@ -169,11 +204,14 @@
 .back-link:hover { filter: brightness(1.08); }
 
 .back-link:focus-visible {
-  outline: 2px solid var(--accent, var(--acento, currentColor));
+  outline: 2px solid var(--suite-brand-line);
   outline-offset: 3px;
 }
 
+/* The controls come before the details row in the flex order: on a home page the stars
+   and the gear stay on the brand's row, and the greeting or tagline takes the row below. */
 .suite-chrome-controls {
+  order: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -186,6 +224,7 @@
    writes the text (in its own language); the size, weight and layout are shared.
    The colour comes from the app's tokens, with a neutral fallback. */
 .suite-chrome-details {
+  order: 2;
   flex: 1 0 100%;
   display: flex;
   flex-wrap: wrap;
@@ -203,6 +242,36 @@
   text-align: start;
   color: var(--suite-tagline-color, var(--color-text-soft, var(--color-texto-suave, var(--texto-secundario, inherit))));
 }
+
+/* The subtitle of the header (data-suite-subtitle): the name of a subactivity, on its own line
+   under the title row. Empty (no text, or hidden) it takes no room. The text is the app's; the
+   size, colour and line are the block's. Same colour as the tagline, a step below the title. */
+.suite-chrome-subtitle {
+  order: 3;
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--suite-subtitle-size, 1.1rem);
+  line-height: 1.3;
+  text-align: start;
+  color: var(--suite-subtitle-color, var(--color-text-soft, var(--color-texto-suave, var(--texto-secundario, inherit))));
+  font-family: var(--fuente), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* One line: the icon keeps its size and the name sits beside it. A name longer than the
+   screen wraps beside the icon, never under it, so it is not cut. */
+.suite-chrome-subtitle > .suite-chrome-icon { flex: none; display: inline-flex; white-space: nowrap; }
+.suite-chrome-subtitle > .suite-chrome-icon > * { width: 1.6em; height: 1.6em; }
+.suite-chrome-subtitle > .suite-chrome-subtitle-text { min-width: 0; }
+
+.suite-chrome-subtitle[hidden],
+.suite-chrome-subtitle:empty { display: none; }
 
 /* The navigation row of the header (data-suite-nav): the links to the app's main sections.
    The links are the app's; the row, its spacing and the current-page mark are the block's. */
@@ -276,7 +345,8 @@
 
 /* The "← Menú" button (teclatlon's top-bar button, drawn for every suite page). It has the
    look of the shared back link (.back-link: accent fill, on-accent text), so the header
-   shows one button in one style. Styled here, not through the app's .btn classes. */
+   shows one button in one style. Styled here, not through the app's .btn classes. The
+   fill is the app's own colour (--suite-brand-fill, resolved above). */
 .suite-chrome-menu {
   flex: 0 0 auto;
   display: inline-flex;
@@ -289,9 +359,9 @@
   font: inherit;
   font-size: var(--text-small, var(--texto-pequeno, var(--texto-300, 1rem)));
   font-weight: 700;
-  color: var(--color-on-accent, #FFFFFF);
-  background: var(--accent, var(--acento, #1B6CA8));
-  border: 2px solid var(--accent, var(--acento, #1B6CA8));
+  color: var(--suite-brand-ink);
+  background: var(--suite-brand-fill);
+  border: 2px solid var(--suite-brand-line);
   border-radius: var(--radius, var(--radio, 12px));
   text-decoration: none;
   cursor: pointer;
@@ -303,7 +373,7 @@
 .suite-chrome-menu:hover { filter: brightness(1.08); }
 
 .suite-chrome-menu:focus-visible {
-  outline: 2px solid var(--accent, var(--acento, currentColor));
+  outline: 2px solid var(--suite-brand-line);
   outline-offset: 3px;
 }
 
@@ -335,7 +405,8 @@
   .suite-chrome-header { padding-block: 2px; }
   .suite-chrome-details > p { font-size: var(--suite-tagline-size-phone, 16px); }
   .suite-chrome-name { font-size: 1rem; }
-  .suite-chrome-activity h1 { font-size: 1.25rem; }
+  .suite-chrome-activity h1,
+  .suite-chrome-title-icon { font-size: 1.25rem; }
   /* Phones: the brand gives up width (its byline wraps) so the stars and the gear keep
      the first row. The activity block takes the row below: the back link keeps its
      size and the title text wraps inside the space that is left beside it. */
@@ -347,33 +418,45 @@
 }
 
 /* The body: the page's content region, between the header and the footer.
-   Every suite page marks it with class="suite-body" on its <main>. The class
+   Every suite page marks it with class="suite-main" on its <main>. The class
    is generic on purpose: it sets the width, the side gutters and min-width:0
    (so nothing pushes the page sideways). It never sets a grid, a flex or a
    vertical rhythm: each app keeps its own inner layout (stack, pila, modulos,
-   cards, decks). An app sets its width with --suite-body-max in its tokens.
+   cards, decks). An app sets its width with --suite-main-max in its tokens.
    A body placed directly inside a .container takes no gutters of its own, since
    the container already provides them for the header, the body and the footer. */
-.suite-body {
+.suite-main,
+.suite-chrome-instruction,
+.suite-chrome-progress {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--suite-body-max, 100%);
+  max-width: var(--suite-main-max, 100%);
   margin-inline: auto;
-  padding-inline: var(--suite-body-gutter, clamp(12px, 3vw, 24px));
-  padding-block: var(--suite-body-pad-block, 0);
+  padding-inline: var(--suite-main-gutter, clamp(12px, 3vw, 24px));
+  padding-block: var(--suite-main-pad-block, 0);
   min-width: 0;
 }
 
-:where(.container) > .suite-body {
+:where(.container) > .suite-main,
+:where(.container) > .suite-chrome-instruction,
+:where(.container) > .suite-chrome-progress {
   padding-inline: 0;
 }
 
-/* The page progress bar, a component of its own like the header and the footer.
-   The script moves each page bar into a row (.suite-chrome-progress) right under
-   the header, at the top of the page body: the row takes the body's width, so the
-   bar lines up with the content below it. The bar keeps its id and its updates.
-   Only the layout and the size are shared; the colours are the app's own, from
-   its tokens, so each app keeps its branding. */
+/* The page progress bar and the instruction, components of their own like the header
+   and the footer. The script moves them out of the body, between the header and the
+   body, each in a row with the body's width and gutters. The nodes keep their ids and
+   their updates. Only the layout and the size are shared; the colours are the app's
+   own, from its tokens, so each app keeps its branding. */
+.suite-chrome-instruction,
+.suite-chrome-progress {
+  padding-block: 0;
+}
+
+.suite-chrome-instruction-item.hidden,
+.suite-chrome-emptied {
+  display: none !important;
+}
 .suite-chrome-progress {
   box-sizing: border-box;
   width: 100%;
@@ -391,5 +474,29 @@
 
 .suite-chrome-progress > .progress-bar .progress-fill {
   height: 100%;
+}
+
+/* The skip link: out of sight above the page until the keyboard reaches it. */
+.suite-chrome-skip {
+  position: fixed;
+  z-index: 1000;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--radius, var(--radio, 12px));
+  background: var(--accent, #1a1a1a);
+  color: var(--color-on-accent, #fff);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.suite-chrome-skip:focus {
+  transform: none;
+  outline: 3px solid var(--accent, #1a1a1a);
+  outline-offset: 2px;
 }
 /* suite:suite-chrome:end */
