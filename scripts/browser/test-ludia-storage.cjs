@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),vm=require('node:vm');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
-const G=require('../../games/shared.js');for(const id of ['tic-tac-toe','connect-four','battleship','sudoku','tetris','domino','checkers'])require('../../games'+id+'.js');
+const G=require('../../games/shared.js');for(const id of ['tic-tac-toe','connect-four','battleship','sudoku','tetris','domino','checkers'])require('../../games/'+id+'.js');
 const url=process.env.LUDIA_TEST_URL||'http://127.0.0.1:8080/';
 (async()=>{
  const browser=await chromium.launch({headless:true}),context=await browser.newContext({locale:'es-ES'}),page=await context.newPage(),errors=[],external=[];

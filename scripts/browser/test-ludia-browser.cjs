@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
 const G=require('../../games/shared.js');
-for(const file of ['tic-tac-toe','connect-four','battleship','sudoku','tetris','domino','checkers'])require('../../games'+file+'.js');
-for(const file of ['curriculum','sudoku-content','tetris-content','domino-content','checkers-content'])require('../../games'+file+'.js');
+for(const file of ['tic-tac-toe','connect-four','battleship','sudoku','tetris','domino','checkers'])require('../../games/'+file+'.js');
+for(const file of ['curriculum','sudoku-content','tetris-content','domino-content','checkers-content'])require('../../games/'+file+'.js');
 const url=process.env.LUDIA_TEST_URL||'http://127.0.0.1:8080/';
 // Language, text size and contrast now live in the gear drawer (the shared
 // accessibility component), so the browser checks drive it from there.
