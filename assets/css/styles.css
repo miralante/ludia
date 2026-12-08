@@ -10,6 +10,15 @@
    oscuro y contraste --green se aclara, así que el texto tiene que
    volverse oscuro o el botón quedaría claro sobre claro. */
 :root{--texto-sobre-green:#fffdf8;--texto-sobre-orange:#fff}
+/* Marca de la app para la cabecera compartida. El botón "← Menú" y el
+   "Volver" se pintan con --accent (el morado del icono de ludia) y su
+   texto con --color-on-accent. Sin estos tokens la cabecera compartida
+   caía en un azul que no era de esta app.
+   Los alias de abajo son los nombres EN que leen las hojas compartidas de
+   about/legal y el cajón de ajustes: sin ellos esas páginas se quedaban
+   con la paleta de respaldo (crema y tinta oscura) en los tres temas, y sus
+   títulos tomaban --accent, que se aclara en oscuro y contraste. */
+:root{--accent:#5141a1;--accent-soft:#e8e5f7;--color-on-accent:#FFFFFF;--color-bg:var(--paper);--color-surface:var(--surface);--color-text:var(--ink);--color-text-soft:var(--muted);--color-border:var(--line);--color-focus:var(--orange)}
 
 /* -------- Tema oscuro --------
    data-theme="dark" lo pone el conmutador del engranaje. El tema por defecto
@@ -22,10 +31,10 @@
    declararlo aqui, "Auto" y "Normal" se leian como un borron claro
    sobre el fondo oscuro. El valor sale de la propia paleta de ludia
    (--lidia-pill en oscuro, --surface en alto contraste). */
-:root[data-theme=dark]{color-scheme:dark;--paper:#12161C;--surface:#1B2029;--ink:#EDEFF2;--muted:#B4BAC6;--green:#7BD3A8;--green-light:#1E3229;--line:#39414F;--accent-soft:#2A2740;--orange:#F0A47C;--peach:#33261E;--lilac:#2A2733;--ludia-hero-glow:#1E2340;--lidia-dot:#9C8CF0;--lidia-eyebrow:#B4A9E8;--lidia-pill:#2A2740;--lidia-pill-text:#D6CEF5;--lidia-accent:#B4A9E8;--lidia-tabs:#1E2230;--lidia-phase-box:#2A2740;--texto-sobre-green:#12161C;--texto-sobre-orange:#12161C}
+:root[data-theme=dark]{color-scheme:dark;--paper:#12161C;--surface:#1B2029;--ink:#EDEFF2;--muted:#B4BAC6;--green:#7BD3A8;--green-light:#1E3229;--line:#39414F;--accent-soft:#2A2740;--orange:#F0A47C;--peach:#33261E;--lilac:#2A2733;--ludia-hero-glow:#1E2340;--lidia-dot:#9C8CF0;--lidia-eyebrow:#B4A9E8;--lidia-pill:#2A2740;--lidia-pill-text:#D6CEF5;--lidia-accent:#B4A9E8;--lidia-tabs:#1E2230;--lidia-phase-box:#2A2740;--texto-sobre-green:#12161C;--texto-sobre-orange:#12161C;--accent:#B4A9E8;--color-on-accent:#12161C}
 :root[data-theme=dark] body{background:radial-gradient(ellipse at 88% 0, #1E2340 0, transparent 38%), var(--paper)}
 /* -------- Alto contraste -------- */
-:root[data-theme=contrast]{color-scheme:dark;--paper:#000;--surface:#000;--ink:#FFF;--muted:#FFF;--green:#00FF66;--green-light:#000;--line:#FFF;--accent-soft:#000;--orange:#FF8800;--peach:#000;--lilac:#000;--texto-sobre-green:#000;--texto-sobre-orange:#000;--lidia-hero-glow:#000;--lidia-dot:#00FFFF;--lidia-eyebrow:#FFF;--lidia-pill:#000;--lidia-pill-text:#FFF;--lidia-accent:#FFF;--lidia-tabs:#000;--lidia-phase-box:#000}
+:root[data-theme=contrast]{color-scheme:dark;--paper:#000;--surface:#000;--ink:#FFF;--muted:#FFF;--green:#00FF66;--green-light:#000;--line:#FFF;--accent-soft:#000;--orange:#FF8800;--peach:#000;--lilac:#000;--texto-sobre-green:#000;--texto-sobre-orange:#000;--lidia-hero-glow:#000;--lidia-dot:#00FFFF;--lidia-eyebrow:#FFF;--lidia-pill:#000;--lidia-pill-text:#FFF;--lidia-accent:#FFF;--lidia-tabs:#000;--lidia-phase-box:#000;--accent:#00FFFF;--color-on-accent:#000}
 :root[data-theme=contrast] body{background:radial-gradient(ellipse at 88% 0, #000000 0, transparent 38%), var(--paper)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}a{color:inherit;text-underline-offset:4px}button{color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.62}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid var(--orange);outline-offset:4px}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--heading);line-height:1.15;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,4.4vw,3.1rem);font-weight:850;margin-bottom:20px}h2{font-size:1.6rem;font-weight:800}h3{font-size:1.14rem}p{margin-bottom:16px}img,svg{max-width:100%}[hidden]{display:none!important}main{max-width:1200px;min-height:65vh;margin:auto;padding:36px 32px 56px}main:focus{outline:none}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;top:-100px;left:16px;z-index:20;background:var(--surface);padding:14px}.skip-link:focus{top:16px}
 .nav-number{font-size:.7rem;border:1px solid currentColor;border-radius:50%;width:24px;height:24px;text-align:center;line-height:22px}.settings-link{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:.85rem;min-height:48px}.settings-link>span:first-child{font-size:1.3rem}.notice{max-width:1136px;margin:16px auto;padding:16px 24px;background:var(--peach);border-left:4px solid var(--orange)}
