@@ -50,7 +50,7 @@ Funciona abierto como archivo; el service worker necesita HTTPS o localhost.
 | assets/js/core.js | Traducción, guardado con prefijo y sonidos de juego |
 | chess.js | Funciones puras de reglas, sin DOM ni almacenamiento |
 | sw.js | Precaché completo, versión y aislamiento de cachés |
-| scripts/check.js | Validación estructural y regresiones de contenido/motor |
+| scripts/checks/check.js | Validación estructural y regresiones de contenido/motor |
 
 ## Reglas y estado
 
@@ -92,14 +92,14 @@ Flechas, Inicio/Fin, Intro/Espacio y Escape. Alternativa por listas con controle
 ≥48px para casillas pequeñas. Navegación visible, foco restituido en diálogos y
 anuncios breves. Revisar lector de pantalla real con personas además de pruebas.
 
-`node scripts/check.js` ejecuta sintaxis, estructura, paridad de texto y marcadores,
+`node scripts/checks/check.js` ejecuta sintaxis, estructura, paridad de texto y marcadores,
 caché/disco, términos públicos, configuración y pruebas de reglas y lecciones.
-`node scripts/test-browser.cjs` es QA opcional con Playwright previamente disponible
+`node scripts/browser/test-browser.cjs` es QA opcional con Playwright previamente disponible
 por `PLAYWRIGHT_MODULE_PATH`; no es dependencia del producto ni requiere instalar
 paquetes en este repositorio. Servir el sitio en 127.0.0.1:8080 antes de ejecutarlo.
 
-Cambios de metadatos: editar app.config.json y ejecutar scripts/build-head.js y
-scripts/build-llms-txt.js. No es un build para ejecutar la app. Ver CI-CD.md.
+Cambios de metadatos: editar app.config.json y ejecutar scripts/build/build-head.js y
+scripts/build/build-llms-txt.js. No es un build para ejecutar la app. Ver CI-CD.md.
 
 ## Minijuegos
 
@@ -110,8 +110,8 @@ actual. Los retos de jaque delegan en `chess.js`; las tareas de movimiento no
 requieren reyes. `app.js` conserva el estado transitorio y el historial para
 deshacer en memoria. `ludia:progress.minigames` guarda solo metas resueltas.
 La carga admite datos anteriores sin ese campo. El borrado elimina también esas
-metas. `scripts/test-minigames.js` comprueba las 178 posiciones alcanzables y
-que todas siguen siendo resolubles. `scripts/test-minigames-browser.cjs` prueba
+metas. `scripts/checks/test-minigames.js` comprueba las 178 posiciones alcanzables y
+que todas siguen siendo resolubles. `scripts/browser/test-minigames-browser.cjs` prueba
 los 12 retos, navegación, listas, idiomas, tamaños y uso sin conexión.
 
 ## Cabecera compacta de la aplicación

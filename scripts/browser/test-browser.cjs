@@ -3,8 +3,8 @@
 const assert = require('node:assert/strict');
 const path = require('node:path'), fs = require('node:fs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
-const lessons = require('../data.js');
-const C = require('../chess.js');
+const lessons = require('../../data.js');
+const C = require('../../chess.js');
 const url = process.env.LUDIA_TEST_URL || 'http://127.0.0.1:8080/';
 // Language, text size and contrast now live in the gear drawer (the shared
 // accessibility component), so the browser checks drive it from there.
@@ -177,7 +177,7 @@ async function setGear(page, { lang, size, contrast } = {}) {
     await corrupt.addInitScript(() => { localStorage.setItem('ludia:progress', '{broken'); localStorage.setItem('ludia:game', JSON.stringify({ mode:'full',partner:'local',moves:[{from:0,to:63}] })); });
     const corruptPage = await corrupt.newPage(); await corruptPage.goto(url + '#play');
     assert.equal(await corruptPage.locator('a[href="#game"]').count(), 0); await corrupt.close();
-    const direct = await browser.newPage(); await direct.goto('file:///' + path.resolve(__dirname, '../index.html').replace(/\\/g, '/'));
+    const direct = await browser.newPage(); await direct.goto('file:///' + path.resolve(__dirname, '..', '..', 'index.html').replace(/\\/g, '/'));
     await direct.locator('.game-card').first().waitFor(); await direct.locator('.game-card[href="#ludia/chess"]').click(); await direct.locator('.phase-card[href="#play"]').click();
     await direct.locator('#game-setup button[type="submit"]').click(); await direct.locator('.board').waitFor();
     console.log('âœ“ Blocked/corrupt storage and direct-file use');

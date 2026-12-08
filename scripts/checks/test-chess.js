@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
-const C = require('../chess.js');
-const lessons = require('../data.js');
+const C = require('../../chess.js');
+const lessons = require('../../data.js');
 let checks = 0;
 function test(name, run) { run(); checks++; console.log('  ✓ ' + name); }
 function perft(s, depth) { return depth === 0 ? 1 : C.legalMoves(s).reduce((n, m) => n + perft(C.apply(s, m), depth - 1), 0); }

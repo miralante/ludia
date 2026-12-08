@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', '..');
 let count = 0; const failures = [];
 function check(condition, text) { count++; if (!condition) failures.push(text); }
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -20,7 +20,7 @@ for (const file of files) {
     catch (error) { failures.push(file + ': ' + String(error.stderr)); }
   }
 }
-const required = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'README.es.md', 'LICENSE', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'SECURITY.md', 'SECURITY.es.md', 'CI-CD.md', '_headers', '.assetsignore', 'wrangler.toml', '404.html', 'index.html', 'app.js', 'data.js', 'chess.js', 'minigames.js', 'manifest.json', 'sw.js', 'scripts/check-version-bump.js', '.github/workflows/validate.yml', 'doc/en/index.md', 'doc/es/indice.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
+const required = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'README.es.md', 'LICENSE', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'SECURITY.md', 'SECURITY.es.md', 'CI-CD.md', '_headers', '.assetsignore', 'wrangler.toml', '404.html', 'index.html', 'app.js', 'data.js', 'chess.js', 'minigames.js', 'manifest.json', 'sw.js', 'scripts/checks/check-version-bump.js', '.github/workflows/validate.yml', 'doc/en/index.md', 'doc/es/indice.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
 required.forEach(file => check(exists(file), 'Missing ' + file));
 const dictionaries = {};
 /* strings files register nested tables; the checks work on dotted keys. */
@@ -40,7 +40,7 @@ for (const key of keys) {
   check(markers(dictionaries.es[key]) === markers(dictionaries.en[key]), 'Placeholder mismatch ' + key);
   check(dictionaries.es[key].length > 0 && dictionaries.en[key].length > 0, 'Empty translation ' + key);
 }
-const lessons = require('../data.js');
+const lessons = require('../../data.js');
 check(lessons.length === 14, '14 lessons required');
 const ids = new Set();
 for (const lesson of lessons) {
@@ -58,7 +58,7 @@ for (const lesson of lessons) {
   }
 }
 check(lessons.flatMap(l => l.exercises).length === 29, '29 exercises required');
-const miniCatalog = require('../minigames.js').catalog;
+const miniCatalog = require('../../minigames.js').catalog;
 check(miniCatalog.length === 12, '12 mini-games required');
 for (const challenge of miniCatalog) {
   check(!ids.has(challenge.id), 'Duplicate mini-game ' + challenge.id); ids.add(challenge.id);

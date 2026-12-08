@@ -30,8 +30,8 @@ la primera visita servida.
 
 ## 🚀 Pruébalo en vivo
 
-Abre [index.html](index.html), o ejecuta `node scripts/serve.js` y visita
-[la vista local](http://127.0.0.1:8080/) — `node scripts/serve.js <puerto>` sirve
+Abre [index.html](index.html), o ejecuta `node scripts/dev/serve.js` y visita
+[la vista local](http://127.0.0.1:8080/) — `node scripts/dev/serve.js <puerto>` sirve
 la app en otro puerto. No hay instalación ni compilación.
 La carpeta, la configuración de alojamiento existente y las claves de guardado
 conservan sus identificadores anteriores para mantener el progreso de ajedrez.
@@ -197,7 +197,7 @@ para entender el contrato completo.
 ## ✅ Validar los cambios
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No hace falta `npm install` — el script solo usa la biblioteca
@@ -208,7 +208,7 @@ claves, y el lock de paridad del catálogo de juegos.
 Ludia también envía un service worker, así que ejecuta también:
 
 ```bash
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 ```
 
 para confirmar que cualquier cambio en un archivo cacheado vino
@@ -217,7 +217,7 @@ de caché).
 
 Con Playwright disponible, configura `PLAYWRIGHT_MODULE_PATH` y
 ejecuta los `scripts/test-*-browser.cjs` y
-`scripts/test-ludia-storage.cjs` contra la vista local.
+`scripts/browser/test-ludia-storage.cjs` contra la vista local.
 
 ---
 
@@ -276,7 +276,7 @@ aprendizaje.
 Helpers de calidad de vida modelados sobre el estándar de la
 suite; se ejecutan de vez en cuando, no en cada cambio:
 
-- `node scripts/check-version-bump.js` — confirma que cualquier
+- `node scripts/checks/check-version-bump.js` — confirma que cualquier
   cambio en un archivo cacheado vino con un bump de `VERSION`
   en `sw.js` (el gate del bump de caché).
 - `node scripts/scan-secrets.js` — grep basado en patrones que

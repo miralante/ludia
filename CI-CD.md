@@ -19,7 +19,7 @@ Run the checks required by `.github/workflows/validate.yml` from this repository
 | Framework preset | None |
 | Build command | none; no framework/build step |
 | Output / root | `.` / repository root |
-| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — `node scripts/check.js` and `node scripts/check-version-bump.js` |
+| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — `node scripts/checks/check.js` and `node scripts/checks/check-version-bump.js` |
 
 `wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Wrangler reads it for manual deployments. Use pinned Wrangler `4.129.1`; it is a deployment tool, not an app dependency. The custom domain is declared in `wrangler.toml` and provisioned by deployment in the account owning the zone.
 
@@ -37,7 +37,7 @@ The custom domain is declared in `wrangler.toml`; deployment provisions it in th
 
 ## Deploy, rollback, and domains
 
-Run `node scripts/check.js` and `node scripts/check-version-bump.js`; inspect the asset/config files and source diff. If needed, log in with `npx wrangler@4.129.1 login`, then run `npx wrangler@4.129.1 deploy --dry-run` and `npx wrangler@4.129.1 deploy`. Roll back to a previous Workers version; increment cache version in the forward fix.
+Run `node scripts/checks/check.js` and `node scripts/checks/check-version-bump.js`; inspect the asset/config files and source diff. If needed, log in with `npx wrangler@4.129.1 login`, then run `npx wrangler@4.129.1 deploy --dry-run` and `npx wrangler@4.129.1 deploy`. Roll back to a previous Workers version; increment cache version in the forward fix.
 
 To add a custom domain, use **Workers & Pages → `ludia` → Custom domains → Set up a custom domain**. Cloudflare configures DNS for a zone in the account; otherwise follow the wizard's DNS instructions. Current setup: `ludia.apptonomia.uk` is set in `wrangler.toml`; no `workers.dev` fallback is documented.
 
@@ -45,7 +45,7 @@ No Cloudflare API token or GitHub secret is configured for deployment. Wrangler 
 
 ## Project-specific notes
 
-Initial publication and deployment were authorized and succeeded 2026-09-12 with Wrangler 4.129.1. Cloudflare version `54c08d76-d01d-478c-b917-152f2d837081` runs source commit `a787bee`; later publication-report changes are docs only. The deployment uploaded 24 public assets; `.assetsignore` excludes source-control files, docs, local tooling, and temporary QA files, which return 404. Published-origin Chromium QA passed 29 continuous-topic tasks, 12 mini-games, local/computer games, promotions, keyboard, ES/EN, 320/375/768/1280 px, offline use, local-data reset, default silence, and optional sounds; MIME types and exclusions were checked. The previously published cache name was `enroca-v4`. For local use, open `index.html` or run `python scripts/serve.py`; direct-file mode supports lessons, exercises, game, and guarded storage, while install/offline caching requires HTTPS or localhost. On Windows with Node 24, if OS-trusted certificates fail validation, set `$env:NODE_USE_SYSTEM_CA=1` for Wrangler; TLS verification stays enabled.
+Initial publication and deployment were authorized and succeeded 2026-09-12 with Wrangler 4.129.1. Cloudflare version `54c08d76-d01d-478c-b917-152f2d837081` runs source commit `a787bee`; later publication-report changes are docs only. The deployment uploaded 24 public assets; `.assetsignore` excludes source-control files, docs, local tooling, and temporary QA files, which return 404. Published-origin Chromium QA passed 29 continuous-topic tasks, 12 mini-games, local/computer games, promotions, keyboard, ES/EN, 320/375/768/1280 px, offline use, local-data reset, default silence, and optional sounds; MIME types and exclusions were checked. The previously published cache name was `enroca-v4`. For local use, open `index.html` or run `python scripts/dev/serve.py`; direct-file mode supports lessons, exercises, game, and guarded storage, while install/offline caching requires HTTPS or localhost. On Windows with Node 24, if OS-trusted certificates fail validation, set `$env:NODE_USE_SYSTEM_CA=1` for Wrangler; TLS verification stays enabled.
 
 ## References
 

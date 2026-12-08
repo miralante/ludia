@@ -169,7 +169,7 @@ To add a new game to Ludia:
 2. Register the game: add its card to `index.html`, its routes to
    the router, and its static assets to `sw.js`'s `ARCHIVOS`.
 3. Bump `VERSION` in `sw.js` (e.g. `ludia-vN` → `ludia-vN+1`).
-4. Run `node scripts/check.js` to verify structure and parity.
+4. Run `node scripts/checks/check.js` to verify structure and parity.
 5. Read [`doc/en/adding-games.md`](doc/en/adding-games.md) first —
    design rules, tone and accessibility requirements for our
    audience.
@@ -179,7 +179,7 @@ To add a new game to Ludia:
 ## ✅ Validating changes
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No `npm install` needed — the script only uses Node's standard
@@ -189,7 +189,7 @@ disk parity, es/en key parity, and the game-parity lock.
 Ludia also ships a service worker, so also run:
 
 ```bash
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 ```
 
 to confirm any cached-file change came with a `VERSION` bump in
@@ -245,10 +245,10 @@ version). All participants are expected to follow
 Quality-of-life helpers modelled on the suite standard, run
 occasionally rather than on every change:
 
-- `node scripts/check.js` is the only "test" step — it checks
+- `node scripts/checks/check.js` is the only "test" step — it checks
   JS syntax, canonical file anatomy, sw.js ↔ disk parity, es/en
   key parity, and the game-parity lock.
-- `node scripts/check-version-bump.js` — confirms any cached-file
+- `node scripts/checks/check-version-bump.js` — confirms any cached-file
   change came with a `VERSION` bump in `sw.js`.
 - `node scripts/scan-secrets.js` — pattern-based grep that
   catches accidental API keys, tokens, or private keys. The same

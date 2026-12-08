@@ -2,7 +2,7 @@
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
-const M = require('../minigames.js'), C = require('../chess.js');
+const M = require('../../minigames.js'), C = require('../../chess.js');
 const url = process.env.LUDIA_TEST_URL || 'http://127.0.0.1:8080/';
 // Language, text size and contrast now live in the gear drawer (the shared
 // accessibility component), so the browser checks drive it from there.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * scripts/check-version-bump.js — CI gate for sw.js cache bumps.
+ * scripts/checks/check-version-bump.js — CI gate for sw.js cache bumps.
  *
  * Fails if a file listed in sw.js's cache manifest changed in this
  * diff without VERSION also being bumped in the same diff.
@@ -17,9 +17,9 @@
  * repo at all.
  *
  * Run manually:
- *   node scripts/check-version-bump.js
+ *   node scripts/checks/check-version-bump.js
  *
- * The companion `scripts/check.js` runs the same logic at every
+ * The companion `scripts/checks/check.js` runs the same logic at every
  * CI run via .github/workflows/validate.yml.
  */
 
@@ -27,7 +27,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 
 function git(args) {
   return execFileSync('git', args, {
@@ -125,7 +125,7 @@ console.log(
    Prove the gate with: node ../scripts/one-off/test-check-sw-redirects.js
    ------------------------------------------------------------------- */
 (function () {
-  const suiteTool = require('path').join(__dirname, '..', '..', 'scripts', 'check-sw-redirects.js');
+  const suiteTool = require('path').join(__dirname, '..', '..', 'scripts', 'browser', 'check-sw-redirects.js');
   if (!require('fs').existsSync(suiteTool)) {
     console.log('~ skipping SW-redirect check: ' + suiteTool + ' not found');
     return;

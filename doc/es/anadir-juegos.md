@@ -33,9 +33,9 @@ ofrecen ejemplos completos. No hay paso de compilación.
    `ludia.js`. Las fases, progreso, ajustes y hueco de guardado aparecen automáticamente.
 7. Incluye cada archivo en `sw.js` e incrementa su versión `ludia-vN`.
    Este prefijo conserva deliberadamente la actualización de la app original.
-8. Amplía `scripts/test-ludia.js` y `scripts/test-ludia-browser.cjs`. Prueba
+8. Amplía `scripts/checks/test-ludia.js` y `scripts/browser/test-ludia-browser.cjs`. Prueba
    acciones legales e ilegales, finales completos, recuperación determinista,
-   teclado, táctil, ES/EN y pantallas estrechas. Ejecuta `node scripts/check.js`
+   teclado, táctil, ES/EN y pantallas estrechas. Ejecuta `node scripts/checks/check.js`
    y la comprobación de versión.
 
 Los motores no usan DOM, temporizadores, guardado, sonido ni azar sin semilla.
