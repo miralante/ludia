@@ -1,13 +1,54 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=../#privacy">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ludia — Protección de datos</title>
-  <link rel="canonical" href="../#privacy">
+  <!-- Enlazada desde el pie de la app como «Protección de datos». Estructura de la plantilla de Apptonomia. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Ludia no recoge datos personales: sin cuentas, sin cookies, sin analítica. Tu progreso se guarda solo en este navegador.">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/ludia.css">
+  <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
-<body>
-  <p><a href="../#privacy">Protección de datos / Data protection</a></p>
+<body data-suite-kind="info">
+  <div class="container about">
+    <div data-suite-header data-suite-logo="../assets/img/icon.svg" data-suite-byline data-suite-name="Ludia"></div>
+    <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🔒">
+      <a href="../" class="back-link" data-i18n="legal.backToCover">Menú</a>
+      <h1 data-i18n="legal.title">Protección de datos</h1>
+    </div>
+
+    <main class="suite-main stack">
+      <section class="card">
+        <p data-i18n="legal.intro">Ludia no recoge datos personales.</p>
+        <ul>
+          <li data-i18n="legal.noAccounts">No pide nombre, correo ni cuenta.</li>
+          <li data-i18n="legal.noCookies">No usa cookies, analítica ni publicidad.</li>
+          <li data-i18n="legal.noServer">No envía nada a ningún servidor. Tu progreso y tus partidas se guardan solo en este navegador, con el prefijo «ludia:».</li>
+          <li data-i18n="legal.control">Puedes borrar todo desde los ajustes del navegador: datos del sitio.</li>
+        </ul>
+        <p data-i18n="legal.publisher">Editor: Apptonomia.</p>
+        <p data-i18n="legal.contact">Para dudas sobre privacidad, escribe a hello@apptonomia.uk.</p>
+      </section>
+    </main>
+
+    <div class="pie-about">
+      <p class="volver-portada"><a href="../" data-i18n="legal.backHome">Menú</a></p>
+      <footer data-suite-footer data-suite-base="../" data-suite-portal="https://apptonomia.uk/" data-suite-contact="hello@apptonomia.uk"></footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/i18n.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
+  <script src="strings.es.js" defer></script>
+  <script src="strings.en.js" defer></script>
+  <script src="legal.js" defer></script>
+  <script src="../assets/js/suite-chrome.js" defer></script>
+  <script src="../assets/js/locale-picker-config.js"></script>
+  <script src="../assets/js/locale-picker.js" defer></script>
+  <script src="../assets/js/sw-register.js"></script>
 </body>
 </html>
