@@ -249,6 +249,13 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   if (!loads) out.push('no suite-chrome.js script');
   if (!picker) out.push('no locale-picker.js script');
   if (oldPie) out.push('still uses data-pie-app');
+  /* A page has ONE progress bar, and it is the suite's bar: #progressBar. Two bars in
+     a page show two bars under the header, one on top of the other. */
+  const barTags = html.replace(/<!--[\s\S]*?-->/g, '').match(/<[^>]*data-suite-progress[^>]*>/g) || [];
+  if (barTags.length > 1) out.push(`the page declares ${barTags.length} progress bars; a page declares one`);
+  for (const tag of barTags) {
+    if (!/\bid="progressBar"/.test(tag)) out.push('the progress bar is not #progressBar');
+  }
   if (backLinkOutsideActivity(html)) out.push('back link outside its data-suite-activity block');
   const back = backLinkProblem(file, html, isActivity);
   if (back) out.push(back);

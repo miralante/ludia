@@ -51,13 +51,29 @@ test('the home loads, with the settings drawer and no errors', async ({ page }) 
   expect(errors).toEqual([]);
 });
 
+/* A page has ONE progress bar, and it is the suite's bar, #progressBar: two bars in
+   a page show two bars under the header, one on top of the other. */
+test('every page has one progress bar, and it is #progressBar', async ({ page }) => {
+  await page.goto('./');
+  const urls = new Set(['./']);
+  const hrefs = await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  for (const href of hrefs) {
+    if (href && !href.startsWith('#') && !href.startsWith('http')) urls.add(href);
+  }
+  for (const url of urls) {
+    await page.goto(url);
+    const bars = await page.locator('[data-suite-progress]').evaluateAll((els) => els.map((el) => el.id));
+    expect(bars.length, `progress bars in ${url}`).toBeLessThanOrEqual(1);
+    for (const id of bars) expect(id, `progress bar in ${url}`).toBe('progressBar');
+  }
+});
+
 test('no horizontal scroll at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('./');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
-
 test('the 404 page shows the error, with the shared chrome and the way back', async ({ page }) => {
   const errors = watchErrors(page);
   /* A path that does not exist, the way a reader reaches the 404 page: the
