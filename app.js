@@ -2,7 +2,7 @@
   'use strict';
   const { i18n, storage, sound, achievements } = window.App;
   const C = window.LudiaChess, lessons = window.LudiaLessons, M = window.LudiaMini;
-  const main = document.getElementById('main'), dialog = document.getElementById('dialog');
+  const main = document.getElementById('content'), dialog = document.getElementById('dialog');
   const t = (key, args) => i18n.t(key, args);
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const allExercises = lessons.flatMap(lesson => lesson.exercises.map(exercise => ({ ...exercise, lesson })));
