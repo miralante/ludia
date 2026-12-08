@@ -11,6 +11,7 @@ window.LocalePickerConfig = {
   languageInDrawer: true,
   /* core.js defines STORAGE_PREFIX = 'ludia:', so the locale lives at 'ludia:locale'. */
   storageKey: 'ludia:locale',
+  storagePrefix: 'ludia:',
   /* Strings live inline in strings.*.js: skip HEAD discovery. */
   path: null,
   requiredLocales: ['es', 'en'],
