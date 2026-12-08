@@ -164,6 +164,78 @@ function mountProblems(file, appRoot, appName, html) {
 
 /* Returns the list of problems of one page, empty when it conforms. `isActivity(slug, folder)`
    tells whether the app lists the folder `slug` somewhere outside `folder` itself. */
+const FOOTER_EXEMPT = {
+  apptonomia: { 'project/index.html': 'slide deck: it has its own footer (the slide footer)' }
+};
+
+/* The footer's rules are the same in every page of every app, so this block
+   does not borrow anything from the rest of the gate: it carries its own list
+   of empty tags, its own way of reading an attribute and its own way of
+   dropping the comments. A gate of any age can take it as it is. */
+const FOOTER_VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+function footerAttrOf(attrs, name) {
+  const m = attrs.match(new RegExp('\\b' + name + '\\s*=\\s*"([^"]*)"'));
+  return m ? m[1] : null;
+}
+
+/* The elements the footer rules need: the ones that carry data-suite-footer and
+   the <footer> elements, with the tags still open around them (a mount inside a
+   footer is inside a footer). */
+function pageFooters(html) {
+  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const tagRe = /<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g;
+  const stack = [];
+  const mounts = [];
+  const footers = [];
+  let m;
+  while ((m = tagRe.exec(clean)) !== null) {
+    const closing = m[1] === '/';
+    const tag = m[2].toLowerCase();
+    const attrs = m[3];
+    if (closing) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) { stack.length = i; break; }
+      }
+      continue;
+    }
+    if (FOOTER_VOID_TAGS.has(tag) || /\/\s*$/.test(attrs)) continue;
+    const el = { tag, attrs, inFooter: stack.some((s) => s.tag === 'footer') };
+    if (/\bdata-suite-footer\b/.test(attrs)) mounts.push(el);
+    if (tag === 'footer') footers.push(el);
+    stack.push(el);
+  }
+  return { mounts, footers };
+}
+
+/* The footer problems of one page: none when the page conforms. */
+function footerProblems(html, rel, appName) {
+  const out = [];
+  const { mounts, footers } = pageFooters(html);
+  /* A page with no mount at all is reported by the caller (it has no shared
+     footer at all), and a page that may not carry one is skipped upstream. */
+  if (mounts.length === 0) return out;
+  if (mounts.length > 1) {
+    out.push('the page has ' + mounts.length + ' footer mounts (data-suite-footer): one is enough');
+    return out;
+  }
+  const mount = mounts[0];
+  if (mount.tag !== 'footer') {
+    out.push('the shared footer mount is a <' + mount.tag + '>, not a <footer>');
+  }
+  if (mount.inFooter) {
+    out.push('the shared footer mount is inside another <footer>: the page has one footer, the shared one');
+  }
+  if (footerAttrOf(mount.attrs, 'data-suite-contact') === null) {
+    out.push('the shared footer mount has no data-suite-contact: the mailto link of the suite is missing');
+  }
+  const exempt = FOOTER_EXEMPT[appName] || {};
+  if (!exempt[rel] && footers.length > 1) {
+    out.push('the page has ' + footers.length + ' <footer> elements: only the shared one is allowed');
+  }
+  return out;
+}
+
 function pageProblems(file, appRoot, appName, isActivity = () => false) {
   const html = fs.readFileSync(file, 'utf8');
   const footerMount = /<[a-z]+\b[^>]*\bdata-suite-footer\b/.test(html);
@@ -180,6 +252,7 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   if (backLinkOutsideActivity(html)) out.push('back link outside its data-suite-activity block');
   const back = backLinkProblem(file, html, isActivity);
   if (back) out.push(back);
+  out.push(...footerProblems(html, path.relative(appRoot, file).split(path.sep).join('/'), appName));
   return out.concat(mountProblems(file, appRoot, appName, html));
 }
 
