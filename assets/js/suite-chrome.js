@@ -1,8 +1,8 @@
-/* suite-chrome.js — shared header and footer of every suite app.
+/* suite-chrome.js — the shared header and footer of every suite app.
    ONE definition for the whole suite. Canonical source:
    apptonomia/scripts/suite/suite-chrome.js. Copied byte for byte to
    assets/js/suite-chrome.js (or js/suite-chrome.js in the scaffold) by
-   apptonomia/scripts/sync-suite-chrome.js. Never edit a copy by hand.
+   apptonomia/scripts/suite/sync-suite-chrome.js. Never edit a copy by hand.
 
    USAGE (in the page, inside <body>):
 
@@ -18,7 +18,7 @@
      </div>
      <span class="stars" data-suite-stars id="stars">0 ⭐</span> (optional)
      <div data-suite-details>                                  (optional, home pages: the
-       <p class="saludo" data-i18n="...">Hola</p>               greeting or tagline row under the brand)
+       <p class="greeting" data-i18n="...">Hola</p>               greeting or tagline row under the brand)
      </div>
      <main> ... </main>
      <footer data-suite-footer
@@ -38,7 +38,7 @@
      header:
        data-suite-mark     short non-translatable glyph in the brand tile (optional)
        data-suite-logo     image URL for the brand tile (optional; wins over the glyph)
-       data-suite-byline   present: show "Una app de Apptonomia." under the name
+       data-suite-byline   present: show "An app by Apptonomia." under the name
        data-suite-portal   link target of the byline (default "https://apptonomia.uk/")
        data-suite-brand    "off": draw only the controls row (the page draws its own brand)
        data-suite-heading  present on a home page: the app's name is its h1
@@ -46,7 +46,7 @@
                            translate core.chrome.appName (optional)
 
      MENU BUTTON: every header that is not a home page (no data-suite-heading) gets
-     a "← Menú" button in the controls row, the same button as the top bar of each
+     a "← Menu" button in the controls row, the same button as the top bar of each
      teclatlon screen. It links to the app's root, which is the footer's data-suite-base
      (default "./"), so no page writes the path. A home page is the menu itself, so it
      has no button.
@@ -395,5 +395,15 @@
       attributes: true,
       attributeFilter: ['lang', 'data-lang']
     });
+  }
+
+  /* A progress bar that an app's own script adds after boot (an activity screen built at
+     run time) is placed too, the same way as the ones of the page. placeProgress marks
+     each bar it moves, so the observer finds nothing new after its own moves and does
+     not loop. */
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      if (document.querySelector('[data-suite-progress]:not([data-suite-placed])')) placeProgress();
+    }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
