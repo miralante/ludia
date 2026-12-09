@@ -30,7 +30,7 @@ Pendiente revisión con personas usuarias y de apoyo y lectores de pantalla real
 No se afirma certificación ni eficacia. El progreso indica actividad, no dominio.
 
 Las pestañas abiertas conservan la versión anterior hasta cerrarse: la actualización
-no reemplaza una partida en curso. GitHub Actions valida; Wrangler publica manualmente.
+no reemplaza una partida en curso. GitHub Actions valida; Workers Builds publica cada push a `main`.
 
 Consultar [la guía técnica](tecnico.md) para repetir las pruebas.
 

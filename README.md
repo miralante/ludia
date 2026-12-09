@@ -202,14 +202,11 @@ to confirm any cached-file change came with a `VERSION` bump in
 Ludia is a fully static site (HTML/CSS/JS, no build step), so it
 ships directly to **[Cloudflare Workers (static
 assets)](https://developers.cloudflare.com/workers/static-assets/)**
-manually with Wrangler after GitHub Actions validation passes; GitHub Actions
-does not deploy. The HTTP security headers
+automatically: Workers Builds deploys every push to `main`, and GitHub Actions
+only validates. The HTTP security headers
 live in [`_headers`](_headers), and the project metadata in
 [`wrangler.toml`](wrangler.toml). See
 [`CI-CD.md`](CI-CD.md) for the full runbook (deployment, rollback, and custom domain).
-
-Cloudflare Workers Builds is not connected to this repository, so pull requests
-do not get automatic Cloudflare preview deployments.
 
 ---
 

@@ -226,13 +226,11 @@ ejecuta los `scripts/test-*-browser.cjs` y
 Ludia es un sitio totalmente estático (HTML/CSS/JS, sin paso de
 build), por lo que se envía directamente a
 **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)**
-manualmente con Wrangler cuando pasa la validación de GitHub Actions; GitHub
-Actions no despliega. Las cabeceras de
+de forma automática: Workers Builds despliega cada push a `main` y GitHub
+Actions solo valida. Las cabeceras de
 seguridad HTTP viven en [`_headers`](_headers), y la metadata
 del proyecto en [`wrangler.toml`](wrangler.toml). Ver
 [`CI-CD.md`](CI-CD.md) con la guía completa (despliegue, rollback y dominio personalizado).
-
-Workers Builds no está conectado a este repositorio, así que las pull requests no generan despliegues de previsualización automáticos en Cloudflare.
 
 ---
 

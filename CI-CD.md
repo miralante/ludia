@@ -8,7 +8,7 @@ Run the checks required by `.github/workflows/validate.yml` from this repository
 
 ## Cloudflare deployment profile — Ludia
 
-> **Deploy:** manual Wrangler deployment; Workers Builds is not connected. GitHub Actions validates commits but does not deploy, so each GitHub push requires a separate Wrangler deployment. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. Live at <https://ludia.apptonomia.uk/> (configured 2026-09-12).
+> **Deploy:** automatic on every push to `main` through the Cloudflare Git connector; Workers Builds deploys the repo and GitHub Actions only validates. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. Live at <https://ludia.apptonomia.uk/>.
 
 ## Configuration
 
@@ -17,11 +17,12 @@ Run the checks required by `.github/workflows/validate.yml` from this repository
 | Worker | `ludia` |
 | Production branch | `main` |
 | Framework preset | None |
-| Build command | none; no framework/build step |
+| Build command | (empty) |
+| Deploy command | `npx wrangler deploy` |
 | Output / root | `.` / repository root |
 | GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — `node scripts/checks/check.js` and `node scripts/checks/check-version-bump.js` |
 
-`wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Wrangler reads it for manual deployments. Use pinned Wrangler `4.129.1`; it is a deployment tool, not an app dependency. The custom domain is declared in `wrangler.toml` and provisioned by deployment in the account owning the zone.
+`wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Workers Builds reads it directly. Wrangler is a deployment tool, not an app dependency. The custom domain is declared in `wrangler.toml` and provisioned by deployment in the account owning the zone.
 
 `_headers` applies security and cache headers at deploy time; no dashboard rules are needed. No environment variables or Cloudflare service-account keys are required. Before publishing, review `.assetsignore`, `_headers`, `wrangler.toml`, and the full source diff. Public repository: `https://github.com/miralante/ludia`, branch `main`.
 
@@ -37,11 +38,11 @@ The custom domain is declared in `wrangler.toml`; deployment provisions it in th
 
 ## Deploy, rollback, and domains
 
-Run `node scripts/checks/check.js` and `node scripts/checks/check-version-bump.js`; inspect the asset/config files and source diff. If needed, log in with `npx wrangler@4.129.1 login`, then run `npx wrangler@4.129.1 deploy --dry-run` and `npx wrangler@4.129.1 deploy`. Roll back to a previous Workers version; increment cache version in the forward fix.
+Push to `main` to deploy automatically, after running `node scripts/checks/check.js` and `node scripts/checks/check-version-bump.js`. Workers Builds handles production deploys, so no local `wrangler login` or GitHub deploy secret is needed. For a manual deployment, run `npx wrangler deploy`. Roll back in **Deployments** to a previous Workers version; increment the cache version in the forward fix.
 
 To add a custom domain, use **Workers & Pages → `ludia` → Custom domains → Set up a custom domain**. Cloudflare configures DNS for a zone in the account; otherwise follow the wizard's DNS instructions. Current setup: `ludia.apptonomia.uk` is set in `wrangler.toml`; no `workers.dev` fallback is documented.
 
-No Cloudflare API token or GitHub secret is configured for deployment. Wrangler authenticates interactively with the Cloudflare account when a maintainer runs `npx wrangler@4.129.1 login`; do not commit credentials.
+There are no API tokens or secrets to rotate. The GitHub integration uses OAuth; revoke access at [github.com/settings/applications](https://github.com/settings/applications).
 
 ## Project-specific notes
 

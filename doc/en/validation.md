@@ -30,7 +30,7 @@ Review with people, supporters and real screen readers remains. No certification
 or effectiveness is claimed. Progress indicates activity, not mastery.
 
 Open tabs retain the old version until closed; an update does not replace an ongoing
-match. GitHub Actions validates; Wrangler publishes manually.
+match. GitHub Actions validates; Workers Builds publishes each push to `main`.
 
 See [the technical guide](technical.md) to repeat checks.
 

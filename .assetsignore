@@ -22,3 +22,10 @@ node_modules
 .tmp*
 *.log
 .assetsignore
+# Development files: Workers Builds installs and uploads from a clean clone.
+*.md
+package.json
+package-lock.json
+playwright.config.js
+tests
+test-results
