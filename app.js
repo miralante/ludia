@@ -3,6 +3,8 @@
   const { i18n, storage, sound, achievements } = window.App;
   const C = window.LudiaChess, lessons = window.LudiaLessons, M = window.LudiaMini;
   const main = document.getElementById('content'), dialog = document.getElementById('dialog');
+  /* The page's content block (data-suite-block) is the container the screens draw into; the block is the page's own. */
+  const stage = main.querySelector('[data-suite-block]') || main;
   const t = (key, args) => i18n.t(key, args);
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const allExercises = lessons.flatMap(lesson => lesson.exercises.map(exercise => ({ ...exercise, lesson })));
@@ -109,18 +111,18 @@
       if (current) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
     });
     switch (view) {
-      case 'learn': main.innerHTML = renderLearn(); break;
-      case 'lesson': main.innerHTML = renderLesson(id, step); break;
-      case 'practice': main.innerHTML = renderPractice(); break;
-      case 'exercise': if (!practice) startPractice(id || 'all', false); main.innerHTML = renderExercise(); break;
-      case 'practice-done': main.innerHTML = renderPracticeDone(); break;
-      case 'minigames': main.innerHTML = renderMinigames(); break;
-      case 'minigame': if (!mini || mini.state.id !== id) startMini(id); main.innerHTML = mini ? renderMini() : renderMinigames(); break;
-      case 'play': main.innerHTML = renderPlay(); break;
-      case 'game': main.innerHTML = game ? renderGame() : renderPlay(); scheduleAI(); break;
-      case 'settings': main.innerHTML = renderSettings(); break;
-      case 'privacy': main.innerHTML = renderPrivacy(); break;
-      default: main.innerHTML = renderHome();
+      case 'learn': stage.innerHTML = renderLearn(); break;
+      case 'lesson': stage.innerHTML = renderLesson(id, step); break;
+      case 'practice': stage.innerHTML = renderPractice(); break;
+      case 'exercise': if (!practice) startPractice(id || 'all', false); stage.innerHTML = renderExercise(); break;
+      case 'practice-done': stage.innerHTML = renderPracticeDone(); break;
+      case 'minigames': stage.innerHTML = renderMinigames(); break;
+      case 'minigame': if (!mini || mini.state.id !== id) startMini(id); stage.innerHTML = mini ? renderMini() : renderMinigames(); break;
+      case 'play': stage.innerHTML = renderPlay(); break;
+      case 'game': stage.innerHTML = game ? renderGame() : renderPlay(); scheduleAI(); break;
+      case 'settings': stage.innerHTML = renderSettings(); break;
+      case 'privacy': stage.innerHTML = renderPrivacy(); break;
+      default: stage.innerHTML = renderHome();
     }
     applySettings();
     if (focus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
@@ -270,7 +272,7 @@
     return `${breadcrumb('minigames', 'mini.back')}<div class="page-intro"><p class="eyebrow">${esc(t('mini.group.' + challenge.group))} · ${esc(t('mini.boardSize', { n: challenge.size }))}</p><h1>${esc(t('mini.' + state.id + '.title'))}</h1></div><div class="mini-layout"><section class="mini-board-panel">${renderBoard(state.board, { interactive: true, size: challenge.size, chosen: mini.selected, marks, target: state.done ? -1 : target, king: safety ? state.board.indexOf('K') : -1, attacker: safety && !state.done ? C.index(challenge.attacker) : -1, movers: state.movers, focusAt: focusAt ?? state.movers[0], label: 'mini.board', last: lastSquares })}<p class="board-legend">${esc(t(safety ? 'mini.safeLegend' : 'mini.flagLegend'))}</p>${!state.done ? listControls(state.board, state.movers.filter(at => M.moves(state, at).length), destinations, false) : ''}</section><section class="mini-help"><div class="mini-goal"><h2>${esc(state.done ? t('mini.success') : goal)}</h2>${state.done ? `` : `<p class="game-instruction">${esc((mini.selected === null ? miniInstruction() : t('mini.destination')))}</p>${challenge.targets.length > 1 ? `<p>${esc(t('mini.targetCount', { n: state.target + 1, total: challenge.targets.length }))}</p>` : ''}${mini.message ? `<p class="feedback hint">${esc(mini.message)}</p>` : ''}${hint ? `<p class="feedback hint">${esc(hint)}</p>` : ''}`}</div><div class="mini-tools">${state.done ? `<div class="actions">${next ? `<a class="button" data-mini-next href="#minigame/${next.id}">${esc(t('mini.next'))}</a>` : `<a class="button" data-mini-next href="#play">${esc(t('practice.toGame'))}</a>`}${link('mini.back', 'minigames', 'secondary')}</div>` : `<label class="mini-marks"><input type="checkbox" data-mini-marks ${mini.showMoves ? 'checked' : ''}>${esc(t('mini.showMoves'))}</label>${button('practice.hint', 'mini-hint', 'secondary')}${button('practice.lesson', 'mini-lesson', 'quiet')}`}${button('play.undo', 'mini-undo', 'secondary', mini.history.length ? '' : 'disabled')}${button('mini.restart', 'mini-restart', 'quiet')}<details><summary>${esc(t('mini.rules.text'))}</summary><p>${esc(t(safety ? 'mini.rules.protect' : 'mini.rules.move'))}</p></details></div></section></div>`;
   }
   function refreshMini(focusAt) {
-    main.innerHTML = renderMini(focusAt);
+    stage.innerHTML = renderMini(focusAt);
     if (focusAt !== undefined) main.querySelector(`[data-square="${focusAt}"]`)?.focus({ preventScroll: true });
   }
   function miniSquare(at) {
@@ -347,7 +349,7 @@
   }
   function updateGame(focusAt, takeFocus = false) {
     const focusedSquare = document.activeElement?.dataset.square;
-    main.innerHTML = renderGame(focusAt ?? (focusedSquare === undefined ? 56 : Number(focusedSquare)));
+    stage.innerHTML = renderGame(focusAt ?? (focusedSquare === undefined ? 56 : Number(focusedSquare)));
     if (takeFocus || focusedSquare !== undefined) main.querySelector(`[data-square="${focusAt ?? focusedSquare}"]`)?.focus({ preventScroll: true });
   }
   function commitMove(requested, human = true) {
