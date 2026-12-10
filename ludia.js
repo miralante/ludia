@@ -11,7 +11,11 @@
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
   const t = (key, args = {}) => tr(window.LudiaCopy[key] || [key, key]).replace(/\{(\w+)\}/g, (_, k) => args[k] ?? k);
   /* Games that have their own page under tools/<slug>/. Any other game is drawn by this script on the catalogue page. */
-  const PAGES = { 'tic-tac-toe': '/tools/tic-tac-toe/' };
+  const PAGES = {
+    'tic-tac-toe': '/tools/tic-tac-toe/', 'connect-four': '/tools/connect-four/', battleship: '/tools/battleship/',
+    sudoku: '/tools/sudoku/', tetris: '/tools/tetris/', domino: '/tools/domino/', checkers: '/tools/checkers/',
+    chess: '/tools/chess/'
+  };
   const pageFor = id => PAGES[id] || '';
   const url = (id, phase = '', step = '') => pageFor(id) + '#ludia/' + id + (phase ? '/' + phase : '') + (step !== '' ? '/' + step : '');
   const link = (label, href, cls = '') => `<a class="button ${cls}" href="${href}">${esc(label)}</a>`;

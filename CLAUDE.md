@@ -51,6 +51,15 @@ also loaded by Node tests. `app.js` renders hash routes and manages the journey.
 `CI-CD.md` is the deployment runbook. `doc/en/team.md` describes validation
 with learners and supporters; do not claim certified accessibility or learning gains.
 
+Each game has its own page under `tools/<slug>/` (the suite's multi-activity layout):
+an activity page with the shared header, instruction, progress bar and footer, which loads
+its engine, content and view scripts. `assets/js/tool-page.js` draws a game with
+`ludia.js`; `assets/js/chess-page.js` does the same for `tools/chess/`, where `app.js`
+draws the chess routes. The catalogue (`index.html`) lists the games. `ludia.js` `PAGES`
+maps each game to its page: a new game needs its page, its entry in `PAGES`, its files in
+`sw.js` `FILES`, and a `VERSION` bump. `games/curriculum.js` adds each game's lessons only when
+that game's engine is loaded, so a page loads one game's content.
+
 ## Shared components: one definition (suite-wide)
 
 A component that several pages or activities use is defined once, in the

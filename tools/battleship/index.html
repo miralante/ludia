@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guerra de barcos — Ludia</title>
+  <meta name="description" content="Guerra de barcos: reglas, ejercicios y partidas, paso a paso.">
+  <link rel="canonical" href="https://ludia.apptonomia.uk/tools/battleship/">
+  <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.json">
+  <!-- Load order: suite vocabulary, the app's brand, the app's components (same as the home). -->
+  <link rel="stylesheet" href="../../assets/css/suite-base.css">
+  <link rel="stylesheet" href="../../assets/css/brand.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/ludia.css">
+  <link rel="stylesheet" href="../../assets/css/game-boards.css">
+  <link rel="stylesheet" href="../../assets/css/locale-picker.css">
+  <script src="../../assets/js/i18n.js" defer></script>
+  <script src="../../assets/js/core.js" defer></script>
+  <script src="../../strings.es.js" defer></script>
+  <script src="../../strings.en.js" defer></script>
+  <script src="../../games/shared.js" defer></script>
+  <script src="../../games/battleship.js" defer></script>
+  <script src="../../games/ui-strings.js" defer></script>
+  <script src="../../games/views.js" defer></script>
+  <script src="../../games/curriculum.js" defer></script>
+  <script src="../../assets/js/achievements.js" defer></script>
+  <script src="../../ludia.js" defer></script>
+  <script src="../../assets/js/tool-page.js" defer></script>
+  <script src="../../assets/js/suite-chrome.js" defer></script>
+  <script src="../../assets/js/locale-picker-config.js"></script>
+  <script src="../../assets/js/locale-picker.js" defer></script>
+  <script src="../../assets/js/sw-register.js"></script>
+</head>
+<body data-suite-kind="activity" data-ludia-game="battleship">
+  <a class="skip-link" href="#content" data-i18n="nav.skip">Ir al contenido</a>
+  <div class="container">
+    <!-- The shared header is one <header>: the mount, and beside it the activity block (the
+         link up to the catalogue and the title). The component moves the block into the
+         header row. The title is set by tool-page.js from the game's own name. -->
+    <header>
+      <div data-suite-header data-suite-logo="../../assets/img/icon.svg" data-suite-name="Ludia" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
+      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="⌁">
+        <h1 id="activityTitle">Guerra de barcos</h1>
+      </div>
+    </header>
+    <nav class="chess-navigation" aria-label="Ajedrez" hidden></nav>
+    <div id="connection" class="notice" hidden data-i18n="common.offline"></div>
+    <div id="storage-notice" class="notice" hidden data-i18n="common.storageUnavailable"></div>
+    <main id="content" tabindex="-1" class="suite-main">
+      <!-- The instruction and the bar are the page's own components: the shared header moves
+           them into place. tool-page.js writes the instruction and shows the bar during the
+           rules and the exercises. The game's screens are drawn in #gameArea only. -->
+      <p class="instruction" id="instruction" data-suite-instruction></p>
+      <!-- The bar's row follows the section it sits in, so the section wraps the bar and the game. -->
+      <section id="toolScreen">
+        <div class="progress-bar hidden" id="progressBar" data-suite-progress role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="gameArea"></div>
+      </section>
+    </main>
+    <div data-suite-flow-block data-suite-up="../../"></div>
+    <footer data-suite-footer data-suite-base="../../" data-suite-portal="https://apptonomia.uk/" data-suite-contact="hello@apptonomia.uk"></footer>
+  </div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript><p class="notice">Activa JavaScript para usar Ludia. / Enable JavaScript to use Ludia.</p></noscript>
+</body>
+</html>

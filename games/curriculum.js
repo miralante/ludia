@@ -5,8 +5,10 @@
   const text = (es, en) => [es, en];
   const choice = (id, title, body, prompt, options, answer, hint) => ({ id, title, body, prompt, options, answer, hint, kind: 'choice' });
   const board = (id, title, body, prompt, setup, solution, hint, accept) => ({ id, title, body, prompt, setup, solution, hint, accept: accept || (a => JSON.stringify(a) === JSON.stringify(solution)), kind: 'board' });
+  /* Each game's lessons are added only when its engine is loaded, so a page that loads
+     one game (tools/<slug>/) does not need the engines of the others. */
   const tic = G.get('tic-tac-toe');
-  Object.assign(tic, {
+  if (tic) Object.assign(tic, {
     title: text('Tres en raya', 'Tic-tac-toe'), description: text('Tres fichas. Una línea. Tu próxima jugada.', 'Three marks. One line. Your next move.'),
     tag: text('Conecta y descubre', 'Connect and discover'),
     lessons: [
@@ -21,6 +23,7 @@
     ]
   });
   const four=G.get('connect-four');
+  if (four) {
   const f=(placements,turn=1)=>{const s=four.init();for(const [at,p] of placements)s.board[at]=p;s.turn=turn;return s;};
   Object.assign(four,{title:text('Cuatro en raya','Connect four'),description:text('Deja caer una ficha. Conecta cuatro.', 'Drop a counter. Connect four.'),tag:text('Una línea, muchas posibilidades','One line, many possibilities'),lessons:[
     choice('board',text('Siete columnas para elegir','Seven columns to choose from'),text('El tablero tiene siete columnas y seis filas. Cada turno añades una ficha.','The board has seven columns and six rows. Add one counter each turn.'),text('¿Cuántas fichas pones en un turno?','How many counters do you place each turn?'),[text('Una','One'),text('Cuatro','Four')],0,text('Solo una. Después juega la otra persona.','Just one. Then the other person plays.')),
@@ -32,6 +35,7 @@
     choice('full',text('Una columna llena','A full column'),text('Si una columna tiene seis fichas, está llena. Elige otra columna.','A column with six counters is full. Choose another column.'),text('La columna está llena. ¿Qué haces?','The column is full. What do you do?'),[text('Quitar una ficha del otro','Remove another player’s counter'),text('Elegir una columna con espacio','Choose a column with space')],1,text('Las fichas colocadas no se quitan.','Placed counters stay on the board.')),
     choice('finish',text('Victoria o empate','A win or a draw'),text('La partida acaba al unir cuatro. Si se llena sin ganador, hay empate.','The game ends when four connect. If it fills without a winner, it is a draw.'),text('Ya has unido cuatro. ¿Sigue la partida?','You have connected four. Does play continue?'),[text('No. Has ganado.','No. You have won.'),text('Sí. Hay que llenar el tablero.','Yes. Fill the board first.')],0,text('Conectar cuatro termina la partida.','Connecting four ends the game.'))
   ]});
+  }
   const sea=G.get('battleship');
   if(sea){const p=sea.init({},31);const battle=sea.move(sea.move(p,{type:'auto'}),{type:'start'});const hit=G.copy(battle);hit.shots[0]=[{at:hit.ships[1][0][0],hit:true},{at:hit.ships[1][0][1],hit:true}];
     Object.assign(sea,{title:text('Guerra de barcos','Battleship'),description:text('Explora el mar. Encuentra la flota oculta.','Explore the sea. Find the hidden fleet.'),tag:text('Rumbo a una nueva partida','Set sail for a new game'),lessons:[

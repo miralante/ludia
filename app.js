@@ -101,7 +101,7 @@
     window.Ludia.stop();
     applySettings();
     document.querySelector('.chess-navigation').hidden = !['learn','lesson','exercise','practice','practice-done','minigames','minigame','play','game'].includes(route()[0]);
-    if (window.Ludia.handle(route(), { main, settings, save, announce, go, render, confirm })) {
+    if (window.Ludia.handle(route(), { main: stage, settings, save, announce, go, render, confirm })) {
       if (focus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
       return;
     }
