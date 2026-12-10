@@ -47,11 +47,13 @@
     <nav class="chess-navigation" aria-label="Ajedrez" hidden></nav>
     <div id="connection" class="notice" hidden data-i18n="common.offline"></div>
     <div id="storage-notice" class="notice" hidden data-i18n="common.storageUnavailable"></div>
+      <div class="suite-chrome-instruction" data-suite-instruction-block>
+        <p class="instruction" id="instruction"></p>
+      </div>
     <main id="content" tabindex="-1" class="suite-main">
       <!-- The instruction and the bar are the page's own components: the shared header moves
            them into place. tool-page.js writes the instruction and shows the bar during the
            rules and the exercises. The game's screens are drawn in #gameArea only. -->
-      <p class="instruction" id="instruction" data-suite-instruction></p>
       <!-- The bar's row follows the section it sits in, so the section wraps the bar and the game. -->
       <section id="toolScreen">
         <div class="progress-bar hidden" id="progressBar" data-suite-progress role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
