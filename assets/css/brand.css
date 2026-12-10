@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Ludia — brand. The only file that sets this app's brand colours.
+   Loads after suite-base.css (the suite template defaults) and before
+   styles.css. Values are the ones Ludia already used; moving them here
+   changes nothing on screen.
+
+   --accent is the purple of the Ludia icon: the "← Menú" button of the
+   shared header, the "Volver" link and the subpage titles take it. The
+   ink on the accent lives here too, next to the accent it belongs to.
+   ========================================================================== */
+
+:root {
+  --accent: #5141a1;
+  --accent-soft: #e8e5f7;
+  --color-on-accent: #FFFFFF;
+}
+
+:root[data-theme=dark] {
+  --accent-soft: #2A2740;
+  --accent: #B4A9E8;
+  --color-on-accent: #12161C;
+}
+
+:root[data-theme=contrast] {
+  --accent-soft: #000;
+  --accent: #00FFFF;
+  --color-on-accent: #000;
+}

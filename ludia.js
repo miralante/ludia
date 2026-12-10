@@ -10,7 +10,10 @@
   const tr = pair => Array.isArray(pair) ? pair[locale()] : String(pair || '');
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
   const t = (key, args = {}) => tr(window.LudiaCopy[key] || [key, key]).replace(/\{(\w+)\}/g, (_, k) => args[k] ?? k);
-  const url = (id, phase = '', step = '') => '#ludia/' + id + (phase ? '/' + phase : '') + (step !== '' ? '/' + step : '');
+  /* Games that have their own page under tools/<slug>/. Any other game is drawn by this script on the catalogue page. */
+  const PAGES = { 'tic-tac-toe': '/tools/tic-tac-toe/' };
+  const pageFor = id => PAGES[id] || '';
+  const url = (id, phase = '', step = '') => pageFor(id) + '#ludia/' + id + (phase ? '/' + phase : '') + (step !== '' ? '/' + step : '');
   const link = (label, href, cls = '') => `<a class="button ${cls}" href="${href}">${esc(label)}</a>`;
   const button = (label, action, cls = '', extra = '') => `<button type="button" class="button ${cls}" data-ludia="${action}" ${extra}>${esc(label)}</button>`;
   function coordinates(size,action,label) { return `<details class="coordinate-picker"><summary>${esc(t('largeControls'))}</summary><div class="coordinate-fields">${['row','column'].map(axis=>`<label>${esc(t(axis==='row'?'rowName':'columnName'))}<select class="large-select" data-coordinate="${axis}">${Array.from({length:size},(_,i)=>`<option value="${i}">${i+1}</option>`).join('')}</select></label>`).join('')}</div>${button(label,action,'secondary')}</details>`; }
@@ -169,5 +172,5 @@
   window.addEventListener('pagehide',stop);
   const api={tr,t,esc,button,link,url,grid,coordinates,renderBoard,commit,tryExercise,renderLocal,stop, name,statusText, isComputer,
     get selected(){return selected;},set selected(v){selected=v;},get hintAction(){return hintAction;},get active(){return active;},get exercise(){return exercise;},get message(){return message;},set message(v){message=v;},get ctx(){return ctx;},setTimer(fn,ms){stop();timer=setTimeout(fn,ms);}};
-  window.Ludia={handle,stop,api,record,reset(){stop();active=null;exercise=null;sessions={};progress={};message='';selected=null;}};
+  window.Ludia={handle,stop,api,record,pageFor,reset(){stop();active=null;exercise=null;sessions={};progress={};message='';selected=null;}};
 }());

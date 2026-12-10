@@ -52,7 +52,9 @@ test('the home lists the eight games and opens the overview of one of them', asy
   await expect(cards).toHaveCount(8);
 
   // Every game offers the same three phases, so the card opens that overview.
-  await page.locator('a.game-card[href="#ludia/tic-tac-toe"]').click();
+  // Tic-tac-toe has its own page under tools/; its card leads there.
+  await page.locator('a.game-card[href="/tools/tic-tac-toe/#ludia/tic-tac-toe"]').click();
+  await expect(page).toHaveURL(/\/tools\/tic-tac-toe\//);
   await expect(page.locator('.game-overview')).toBeVisible();
   await expect(page.locator('.phase-card')).toHaveCount(3);
   expect(withoutInlineStyleViolations(errors)).toEqual([]);
@@ -95,7 +97,7 @@ test('an exercise accepts the right answer and keeps the progress', async ({ pag
   // A solved exercise is remembered and offers the next one.
   const progress = await readProgress(page, 'ludia-progress');
   expect(progress['tic-tac-toe'].exercises).toContain('board');
-  await expect(page.locator('a.button[href="#ludia/tic-tac-toe/exercises/1"]')).toBeVisible();
+  await expect(page.locator('a.button[href="/tools/tic-tac-toe/#ludia/tic-tac-toe/exercises/1"]')).toBeVisible();
   expect(withoutInlineStyleViolations(errors)).toEqual([]);
 });
 
