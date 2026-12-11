@@ -2,7 +2,7 @@
   "name": "ludia-ui-tests",
   "private": true,
   "scripts": {
-    "lint": "node scripts/checks/check.js && node scripts/checks/check-suite-css.js",
+    "lint": "node scripts/checks/check.js && npm run lint:markup && node scripts/checks/check-suite-css.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
     "test:crawl": "node scripts/browser/ui-smoke.js",
