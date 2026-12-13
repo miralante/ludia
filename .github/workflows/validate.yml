@@ -5,10 +5,16 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      SUITE_CANON_DIR: ${{ runner.temp }}/apptonomia/scripts/suite
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Fetch the suite canonical sources (apptonomia, public)
+        # Cloned outside the workspace, so the lint never scans it. SUITE_CANON_DIR points here.
+        run: git clone --depth 1 https://github.com/miralante/apptonomia.git "$RUNNER_TEMP/apptonomia"
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

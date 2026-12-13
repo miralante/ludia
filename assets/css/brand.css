@@ -13,8 +13,6 @@
   --accent: #5141a1;
   --accent-soft: #e8e5f7;
   --color-on-accent: #FFFFFF;
-  /* The current page in the header's navigation row takes the app's pale green. */
-  --suite-nav-current: var(--green-light);
 }
 
 :root[data-theme=dark] {

@@ -5,7 +5,9 @@
 /* Alias que usa assets/css/ludia.css (portada de juegos). Sin esto esa
    hoja redefinía :root con su propia paleta y el tema oscuro/contraste
    no llegaba a sus tarjetas. */
-:root{--ludia-paper:var(--color-bg);--ludia-surface:var(--color-surface);--ludia-ink:var(--color-text);--ludia-muted:var(--color-text-soft);--ludia-green:var(--green);--ludia-green-light:var(--green-light);--ludia-line:var(--color-border);--ludia-orange:var(--orange);--ludia-peach:var(--peach);--ludia-hero-glow:#eeebff;--lidia-dot:#6856c8;--lidia-eyebrow:#54468c;--lidia-pill:#eae6fc;--lidia-pill-text:#3f347c;--lidia-accent:#554192;--lidia-tabs:#eae7f3;--lidia-phase-box:#eae5fc}
+:root{--ludia-paper:var(--color-bg);--ludia-surface:var(--color-surface);--ludia-ink:var(--color-text);--ludia-muted:var(--color-text-soft);--ludia-green:var(--green);--ludia-green-light:var(--green-light);--ludia-line:var(--color-border);--ludia-orange:var(--orange);--ludia-peach:var(--peach);--ludia-hero-glow:#eeebff;--lidia-dot:#6856c8;--lidia-eyebrow:#54468c;--lidia-pill:#eae6fc;--lidia-pill-text:#3f347c;--lidia-accent:#554192;--lidia-tabs:#eae7f3;--lidia-phase-box:#eae5fc;
+  /* The current page in the header's navigation row takes the app's pale green. */
+  --suite-nav-current:var(--green-light)}
 /* Texto legible ENCIMA de los fondos sólidos (botón principal). En
    oscuro y contraste --green se aclara, así que el texto tiene que
    volverse oscuro o el botón quedaría claro sobre claro. */
