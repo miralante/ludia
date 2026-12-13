@@ -5,8 +5,6 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    env:
-      SUITE_CANON_DIR: ${{ runner.temp }}/apptonomia/scripts/suite
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,7 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm run lint
+      - env:
+          SUITE_CANON_DIR: ${{ runner.temp }}/apptonomia/scripts/suite
+        run: npm run lint
       - run: npm run lint:markup
       - run: node scripts/checks/check-version-bump.js
         env:
