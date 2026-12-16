@@ -51,8 +51,7 @@ Cada objetivo está respaldado por una sección de [`doc/es/spec.md`](doc/es/spe
 
 ## 👥 Audiencia y roles
 
-Ludia está pensada para el usuario/persona tipo: quien quiera aprender y jugar a juegos adaptados en su propio dispositivo, sin cuenta ni presión. Los tres roles están definidos una sola vez, en
-[`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
+Ludia está pensada para el usuario/persona tipo: quien quiera aprender y jugar a juegos adaptados en su propio dispositivo, sin cuenta ni presión. Los tres roles están definidos una sola vez, en [`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
 
 | Rol | Qué hace aquí |
 |---|---|

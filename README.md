@@ -51,8 +51,7 @@ Each goal is backed by a section of [`doc/en/spec.md`](doc/en/spec.md).
 
 ## 👥 Audience & roles
 
-Ludia is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to learn and play adapted games on their own device, with no account and no pressure. The
-three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
+Ludia is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to learn and play adapted games on their own device, with no account and no pressure. The three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
 | Role | What they do here |
 |---|---|
