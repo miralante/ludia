@@ -1,4 +1,4 @@
-﻿# Ludia
+# Ludia
 
 > 🌐 **Other languages:** [Español](README.es.md)
 >
@@ -12,167 +12,99 @@
 [![CI](https://img.shields.io/badge/CI-node%20scripts%2Fcheck.js-blue.svg)](.github/workflows/validate.yml)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
-**Ludia** is a **free, static, dependency-free web app**
-that **brings eight board and puzzle games to life with visual rules,
-interactive exercises and full local play**.
-
-No accounts, no cookies, no analytics: everything runs in the
-browser and progress is saved only in `localStorage`, on your own
-device.
+Ludia is a free, static, dependency-free web app that brings eight board and puzzle games
+to life, each with visual rules, interactive exercises and full local play. No accounts,
+no cookies, no analytics: everything runs in the browser and progress is saved only in
+`localStorage`, on the user's own device.
 
 - 🌐 **App**: [ludia.apptonomia.uk](https://ludia.apptonomia.uk/)
 - 📦 **Repository**: [github.com/miralante/ludia](https://github.com/miralante/ludia)
-- 💻 **Run locally**: open `index.html` directly in a browser, or
-  serve the folder with any static server (`npx serve .` /
-  `python -m http.server 8080`) for the full offline-capable PWA
-  experience.
-
----
-
-## 🚀 Try it live
-
-Ludia is deployed at **[ludia.apptonomia.uk](https://ludia.apptonomia.uk/)** —
-open it in a browser, install it to the home screen for offline
-use, and start. No accounts, no telemetry.
-
----
-
-## ✨ Features
-
-Ludia is **eight games with rules, exercises and full local play**:
-Tic-tac-toe, Connect Four, Battleship, Visual Sudoku, Tetris,
-Dominoes, Checkers and Chess.
-
-- 🎮 **Eight games** — each with visual rules, interactive exercises
-  and complete local play for one or two players.
-- 🌐 **Bilingual** — Spanish (default) and English throughout.
-- 🪶 **Zero runtime dependencies** — pure HTML/CSS/JS, no build.
-- 🔒 **Privacy by default** — no accounts, no cookies, no
-  analytics: all data lives in `localStorage` on the user's device.
-- 📦 **Offline-capable PWA** — installable, works without internet.
-- 🖐️ **Accessibility** — keyboard controls, large text, high
-  contrast, optional hints, undo and saved games; sounds are off by
-  default.
+- 💻 **Run locally**: open `index.html` in a browser, or serve the folder with any
+  static server (`npx serve .` / `python -m http.server 8080`).
 
 ---
 
 ## 📖 About
 
-Ludia is an **adapted-games catalogue**: eight games (tic-tac-
-toe, connect four, battleship, visual sudoku, tetris, dominoes,
-checkers and chess), each with a rules section, interactive
-exercises that rehearse the rules step by step, and a full local
-match against the built-in engine (or another person on the same
-device). The chess curriculum and engine are preserved from the
-original chess project; the public name is **Ludia** for the
-whole catalogue.
+Ludia is an **adapted-games catalogue**: eight games (tic-tac-toe, connect four, battleship,
+visual sudoku, tetris, dominoes, checkers and chess). Each has a rules section, interactive
+exercises that rehearse the rules step by step, and a full local match against the built-in
+engine, or against another person on the same device. The product definition is in
+[`doc/en/spec.md`](doc/en/spec.md).
 
-Ludia ships as a static, dependency-free web app and a
-progressive web app. It is one of the **Miralante** suite of
-seven sibling apps — see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite)
-below for the full list. The real product specification lives in
-[`doc/en/spec.md`](doc/en/spec.md); this README deliberately
-avoids rephrasing product decisions to keep the public
-description and the spec in lock-step.
+Ludia is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
 ---
 
 ## 🎯 Goals
 
-Ludia is built to:
+- ♟️ **Offer eight games with rules, exercises and matches**, taught step by step.
+- 🎮 **Let a new user play within minutes**, with no tutorial.
+- 🌐 **Stay bilingual**: Spanish is the source of truth, English keeps parity.
+- 🔒 **Keep progress on the device**: saved games live in `localStorage`, under the `ludia:` prefix.
+- 📦 **Work offline** as a PWA, and stay dependency-free.
+- 🖐️ **Meet the suite's accessibility baseline**: large text, high contrast, keyboard controls, optional hints, undo and saved games; sounds off by default.
 
-- ♟️ **Offer eight games with rules, exercises and matches** —
-  each game's rules are taught step by step through interactive
-  exercises before the match is unlocked.
-- 🎮 **Let a new user open the app and play within minutes** —
-  no tutorial, no install step beyond the PWA.
-- 🌐 **Stay bilingual end-to-end** — Spanish is the default
-  and source of truth; English keeps parity in every string.
-- 🔒 **Keep progress on the user's device only** — every saved
-  game lives in `localStorage` under the `ludia:` prefix
-  (kept for continuity, see `CLAUDE.md`); nothing
-  is ever uploaded.
-- 📦 **Work offline as a PWA** — install, close the laptop,
-  keep playing.
-- 🪶 **Stay dependency-free** — pure HTML/CSS/JS, no build.
-- 🖐️ **Meet the suite's accessibility baseline** — large text,
-  high contrast, keyboard controls, optional hints, undo and
-  saved games; sounds off by default.
-
-Each goal cross-references a spec section in
-[`doc/en/spec.md`](doc/en/spec.md); if a goal is not in the spec,
-either add it to the spec or drop it from this list.
+Each goal is backed by a section of [`doc/en/spec.md`](doc/en/spec.md).
 
 ---
 
 ## 👥 Audience & roles
 
-Ludia is designed for a **typical user profile** — anyone who
-wants to learn, practice and play adapted games on their own
-device, with no account and no pressure. The real product
-specification lives in [`doc/en/spec.md`](doc/en/spec.md); this
-README deliberately avoids any clinical label so the public
-description stays generic.
+Ludia is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to learn and play adapted games on their own device, with no account and no pressure. The
+three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
-The project recognises three roles around the app, each with its
-own entry point:
+| Role | What they do here |
+|---|---|
+| 👤 **End user** | Plays the games in the browser. Nothing else to read. |
+| ❤️ **Support** | Helps choose games, or uses Ludia with a group. See [`CONTRIBUTING.md`](CONTRIBUTING.md). |
+| 💻 **Build** | Implements, maintains and deploys. Starts with [`CLAUDE.md`](CLAUDE.md). |
 
-| Role | Who they are | How they participate | Where they look first |
-|---|---|---|---|
-| 👤 **End user** | Plays the games | Opens it in a browser; doesn't read or write code | The app |
-| ❤️ **Support** | Family, therapist, teacher | Accompanies, supervises, adjusts difficulty | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 💻 **Build** | Developer | Implements, maintains, reviews PRs, deploys | [`technical.md`](doc/en/technical.md) |
+---
 
-See [`doc/en/roles.md`](doc/en/roles.md) for the full role
-description.
+## ✨ Features
+
+- ♟️ **Eight games**, each with visual rules, interactive exercises and local play for one or two players.
+- 🖐️ **Accessibility**: keyboard controls, large text, high contrast, optional hints and undo; sounds off by default.
+- 📦 **Offline-capable PWA**, bilingual, and no runtime dependencies.
+
+How the app is built: [`doc/en/technical.md`](doc/en/technical.md). The list of games and their rules is in [`doc/en/activities.md`](doc/en/activities.md) and [`doc/en/mini-games.md`](doc/en/mini-games.md).
 
 ---
 
 ## 📚 Project documentation (bilingual)
 
-All project documentation lives in the `doc/` folder:
+Start from this index and open the document that answers your question.
 
-| Language | Entry point |
+| I want to… | Read |
 |---|---|
-| 🇬🇧 English (this file) | [`doc/en/index.md`](doc/en/index.md) |
-| 🇪🇸 Español | [`doc/es/indice.md`](doc/es/indice.md) |
+| Understand what Ludia is and why | [`doc/en/spec.md`](doc/en/spec.md) |
+| Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
+| See how the app is built | [`doc/en/technical.md`](doc/en/technical.md) |
+| Add a new game | [`doc/en/adding-games.md`](doc/en/adding-games.md) |
+| Check validation and tests | [`doc/en/validation.md`](doc/en/validation.md) |
+| Add or change a language | [`doc/en/I18N.md`](doc/en/I18N.md) |
+| Know how it is deployed | [`CI-CD.md`](CI-CD.md) |
+| Browse every document | [`doc/en/index.md`](doc/en/index.md) |
 
-By role and profile, the most relevant docs are:
-
-| I am… | Start here |
-|---|---|
-| 👤 End user or family member | [`doc/en/readme.md`](doc/en/readme.md) |
-| ❤️ Therapist, family, or support professional | [`doc/en/team.md`](doc/en/team.md) |
-| 🤔 I want to understand what Ludia is and why | [`doc/en/spec.md`](doc/en/spec.md) |
-| 💻 Developer | [`doc/en/technical.md`](doc/en/technical.md) |
+The Spanish version of every document is in `doc/es/` (index: [`doc/es/indice.md`](doc/es/indice.md)).
 
 ### 📄 Other repo documents
 
 | Document | Audience |
 |---|---|
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Anyone who wants to contribute |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor covenant (Contributor Covenant 2.1) |
-| `CLAUDE.md` | AI agents: operational workflow, coordination and approvals |
-| [`CI-CD.md`](CI-CD.md) | Project Cloudflare deployment guide |
-| Project history | Lives in `git log`; no external roadmap is maintained |
-| `doc/en/i18n.md` / `doc/es/i18n.md` | Details of the ES/EN multilanguage system |
-| [`doc/en/adding-games.md`](doc/en/adding-games.md) | How to add a new game to Ludia |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.1 |
+| [`SECURITY.md`](SECURITY.md) | How to report a security issue privately |
+| [`CLAUDE.md`](CLAUDE.md) | AI agents: operational workflow and approvals |
 
 ---
 
-## 🛠️ Adding a new game
+## 🛠️ Adding or expanding content
 
-To add a new game to Ludia:
-
-1. Create `games/<slug>/` with the canonical game files (use an
-   existing game as a template).
-2. Register the game: add its card to `index.html`, its routes to
-   the router, and its static assets to `sw.js`'s `ARCHIVOS`.
-3. Bump `VERSION` in `sw.js` (e.g. `ludia-vN` → `ludia-vN+1`).
-4. Run `node scripts/checks/check.js` to verify structure and parity.
-5. Read [`doc/en/adding-games.md`](doc/en/adding-games.md) first —
-   design rules, tone and accessibility requirements for our
-   audience.
+Ludia is a registry of independent games. A new game is a set of files registered in the
+catalogue, the router and the service worker. Follow [`doc/en/adding-games.md`](doc/en/adding-games.md)
+step by step; read it first for the design rules, tone and accessibility requirements for our audience.
 
 ---
 
@@ -180,99 +112,59 @@ To add a new game to Ludia:
 
 ```bash
 node scripts/checks/check.js
-```
-
-No `npm install` needed — the script only uses Node's standard
-library. It checks JS syntax, canonical file anatomy, sw.js ↔
-disk parity, es/en key parity, and the game-parity lock.
-
-Ludia also ships a service worker, so also run:
-
-```bash
 node scripts/checks/check-version-bump.js
 ```
 
-to confirm any cached-file change came with a `VERSION` bump in
-`sw.js` (the cache-bump gate).
+No `npm install` is needed: the scripts use only Node's standard library. The first checks
+JavaScript syntax, file anatomy, language parity and the game catalogue. The second confirms
+that a change to a cached file came with a `VERSION` bump in `sw.js`. Browser tests are described in [`doc/en/validation.md`](doc/en/validation.md).
 
 ---
 
 ## ☁️ Deploying
 
-Ludia is a fully static site (HTML/CSS/JS, no build step), so it
-ships directly to **[Cloudflare Workers (static
-assets)](https://developers.cloudflare.com/workers/static-assets/)**
-automatically: Workers Builds deploys every push to `main`, and GitHub Actions
-only validates. The HTTP security headers
-live in [`_headers`](_headers), and the project metadata in
-[`wrangler.toml`](wrangler.toml). See
-[`CI-CD.md`](CI-CD.md) for the full runbook (deployment, rollback, and custom domain).
+This project is a fully static site (HTML/CSS/JS, no build step needed to run it), so it ships directly to **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)** through its built-in GitHub integration. The HTTP security headers live in [`_headers`](_headers), and the project metadata in [`wrangler.toml`](wrangler.toml). See [`CI-CD.md`](CI-CD.md) for the full runbook (rebuild, rollback, custom domain, credential rotation).
 
 ---
+
 
 ## 🛡️ Security
 
-Ludia is a fully client-side static site: no backend, no database,
-no telemetry, no third-party runtime. The threat model is
-essentially "what a hostile offline page could do to the same
-origin", which the browser already sandboxes. See
-[`SECURITY.md`](SECURITY.md) (or [`SECURITY.es.md`](SECURITY.es.md))
-for how to report a suspected issue privately.
+This project is a fully client-side static site: no backend, no database, no telemetry, no third-party runtime. The threat model is essentially "what a hostile offline page could do to the same origin", which the browser already sandboxes. See [`SECURITY.md`](SECURITY.md) (or [`SECURITY.es.md`](SECURITY.es.md)) for how to report a suspected issue privately.
 
 ---
+
 
 ## 📄 License
 
 GNU AGPL v3.0 — see [`LICENSE`](LICENSE).
+belong to their authors and are distributed under their own licences.
 
 ---
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. See
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow (and
-[`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) for the Spanish
-version). All participants are expected to follow
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow (and [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) for the Spanish version). All participants are expected to follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ---
+
 
 ## 🧹 Housekeeping
 
-Quality-of-life helpers modelled on the suite standard, run
-occasionally rather than on every change:
-
-- `node scripts/checks/check.js` is the only "test" step — it checks
-  JS syntax, canonical file anatomy, sw.js ↔ disk parity, es/en
-  key parity, and the game-parity lock.
-- `node scripts/checks/check-version-bump.js` — confirms any cached-file
-  change came with a `VERSION` bump in `sw.js`.
-- `node scripts/scan-secrets.js` — pattern-based grep that
-  catches accidental API keys, tokens, or private keys. The same
-  check runs as the `secrets-scan` job in CI.
-- `node scripts/smoke-prod.js` — hits the live
-  `*.workers.dev` URL and asserts the basic response contract.
-- `node scripts/limpiar-graphify-cache.js` — dry-run shows what
-  would be removed from `graphify-out/`; pass `--apply` to delete
-  (the next graphify run rebuilds it from scratch).
+`node_modules` and build artifacts are git-ignored and never committed. To clear the local PWA cache during development, unregister the service worker from DevTools (`Application → Service workers → Unregister`) and clear site data.
 
 ---
 
+
 ## 🌐 The Miralante suite — projects in the suite
 
-Ludia is one of **seven apps** in the **Miralante** suite, sharing
-the same author, the same accessibility-first / no-backend
-philosophy and the same deploy story. Apptonomia, on top of being
-an app itself, also acts as the **landing portal** that introduces
-the whole suite. None of the seven repos is the "main" one — they
-are peers; this is just the original product this group grew out
-of.
+This app is one of **seven apps** in the **Miralante** suite. Apptonomia is the portal that introduces the suite; the apps are peers, each with its own repository.
 
 | Project | What it is | Repository |
 |---|---|---|
-| **Apptonomia** *(portal — landing only, no app)* | Landing page that introduces the Miralante suite (not a runtime app) | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
+| **Apptonomia** *(portal — landing only, no app)* | Landing page that introduces the Miralante suite | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
 | [Calculia](https://calculia.apptonomia.uk/) | Math and logical reasoning | [github.com/miralante/calculia](https://github.com/miralante/calculia) |
-| [Ludia](https://ludia.apptonomia.uk/) | Adapted games with rules, exercises and matches | [github.com/miralante/ludia](https://github.com/miralante/ludia) |
+| **Ludia** *(this repo)* | Adapted games with rules, exercises and matches | [github.com/miralante/ludia](https://github.com/miralante/ludia) |
 | [Memofun](https://memofun.apptonomia.uk/) | Flashcards built around meaningful learning | [github.com/miralante/memofun](https://github.com/miralante/memofun) |
 | [Okeymoney](https://okeymoney.apptonomia.uk/) | Personal finance and everyday autonomy | [github.com/miralante/okeymoney](https://github.com/miralante/okeymoney) |
 | [Routime](https://routime.apptonomia.uk/) | Activities for routines and daily-life skills | [github.com/miralante/routime](https://github.com/miralante/routime) |

@@ -46,6 +46,10 @@ atribuir cumplimiento de lectura fácil o eficacia a la aplicación.
 
 ## 4. Límites
 
+**Regla de interfaz (para agentes y personas):** la persona usuaria tiene discapacidad intelectual. Las palabras «discapacidad intelectual» y «discapacitado/a intelectual» no pueden aparecer en ningún texto que ella pueda ver u oír: interfaz, `strings.*.js`, páginas about y legal, ajustes, mensajes de error, títulos y metadatos visibles, texto alternativo, lectura en voz alta ni contenido de los minijuegos. En esas superficies se usa solo el eufemismo «usuario/persona tipo». Esta regla se cumple al crear o cambiar producto; la documentación interna sí usa «discapacidad intelectual».
+
+**Orientación del producto:** el producto se construye para personas con discapacidad intelectual. Cada decisión sobre contenido, navegación, lectura y accesibilidad se evalúa primero según si esa persona la entiende y la puede usar de forma autónoma.
+
 Motor local de apoyo de búsqueda muy superficial. No pretende ser un entrenador
 competitivo. Incluye reglas especiales, jaque mate, ahogado, tablas materiales
 habituales, repetición y reglas de 50/75 movimientos. La reclamación previa a una

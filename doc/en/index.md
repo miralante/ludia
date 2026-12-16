@@ -18,7 +18,7 @@ doc/
 │   ├── spec.md     ← Product definition
 │   ├── readme.md   ← Easy-read intro (audience-first)
 │   ├── tecnico.md  ← Technical architecture
-│   ├── i18n.md     ← Internationalisation (canonical, ES)
+│   ├── I18N.md     ← Internationalisation (canonical, ES)
 │   ├── actividades.md ← Activities overview
 │   ├── equipo.md   ← Support and therapeutic guidance
 │   ├── guia-rapida.md ← Quick-start guide
@@ -31,7 +31,7 @@ doc/
     ├── spec.md     ← Product definition
     ├── README.md   ← Easy-read intro (audience-first)
     ├── technical.md ← Technical architecture
-    ├── i18n.md     ← Internationalisation (canonical, EN)
+    ├── I18N.md     ← Internationalisation (canonical, EN)
     ├── activities.md ← Activities overview
     ├── team.md     ← Support and therapeutic guidance
     ├── quick-guide.md ← Quick-start guide
@@ -54,7 +54,7 @@ the license live at the repository root alongside
 | 👤 End user or family member | [`readme.md`](readme.md) |
 | Know who participates in the project and how | [`roles.md`](roles.md) |
 | Add a new game | [`adding-games.md`](adding-games.md) |
-| Add or extend a language | [`i18n.md`](i18n.md) |
+| Add or extend a language | [`I18N.md`](I18N.md) |
 | See the technical architecture and code conventions | [`technical.md`](technical.md) |
 | Understand the mini-games structure | [`mini-games.md`](mini-games.md) |
 | Try the site | [`../../README.md`](../../README.md) — "Try it" |

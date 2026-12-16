@@ -43,6 +43,10 @@ and independence with people before claiming easy-read compliance or effectivene
 
 ## 4. Limits
 
+**Interface rule (for agents and people):** the end user has an intellectual disability. The words "discapacidad intelectual" and "intellectual disability" must not appear in any text the user can see or hear: UI, `strings.*.js`, about and legal pages, settings, error messages, visible titles and metadata, alt text, text-to-speech and mini-game content. Those surfaces use only the euphemism "usuario/persona tipo". Apply this whenever product is created or changed; internal documentation uses the real term.
+
+**Product orientation:** the product is built for people with intellectual disability. Every decision on content, navigation, reading and accessibility is first judged by whether that person can understand and use it autonomously.
+
 The local opponent uses very shallow evaluation, not competitive training. Rules
 include special moves, checkmate, stalemate, common material draws, repetition and
 50/75-move rules. Tournament claims made before an announced future move are not

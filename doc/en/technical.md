@@ -97,8 +97,8 @@ cache/disk parity, public terminology, configuration, rules and lesson regressio
 module specified by `PLAYWRIGHT_MODULE_PATH`. No product dependency or repository
 package install is needed. Serve 127.0.0.1:8080 before running it.
 
-For metadata, edit app.config.json and run scripts/build/build-head.js and
-scripts/build/build-llms-txt.js. This is maintenance, not a build needed to run the app.
+For metadata, edit app.config.json and run the suite generators from `apptonomia/`:
+`node scripts/build/build-head.js ../ludia` and `node scripts/build/build-llms-txt.js ../ludia`. This is maintenance, not a build needed to run the app.
 See CI-CD.md for deployment and caching.
 
 ## Mini-games

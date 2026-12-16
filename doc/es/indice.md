@@ -18,7 +18,7 @@ doc/
 │   ├── spec.md     ← Definición de producto
 │   ├── readme.md   ← Introducción en lectura fácil (orientada a la audiencia)
 │   ├── tecnico.md  ← Arquitectura técnica
-│   ├── i18n.md     ← Internacionalización (canónico, ES)
+│   ├── I18N.md     ← Internacionalización (canónico, ES)
 │   ├── actividades.md ← Resumen de actividades
 │   ├── equipo.md   ← Apoyo y orientación terapéutica
 │   ├── guia-rapida.md ← Guía de inicio rápido
@@ -30,7 +30,7 @@ doc/
     ├── roles.md    ← Project roles
     ├── spec.md     ← Product definition
     ├── technical.md ← Technical architecture
-    ├── i18n.md     ← Internationalisation (canonical, EN)
+    ├── I18N.md     ← Internationalisation (canonical, EN)
     ├── activities.md ← Activities overview
     ├── team.md     ← Support and therapeutic guidance
     ├── quick-guide.md ← Quick-start guide
@@ -53,7 +53,7 @@ y la licencia viven en la raíz del repositorio junto con el
 | 👤 Persona usuaria o familiar | [`readme.md`](readme.md) |
 | Saber quién participa en el proyecto y cómo | [`roles.md`](roles.md) |
 | Añadir un juego nuevo | [`anadir-juegos.md`](anadir-juegos.md) |
-| Añadir o extender un idioma | [`i18n.md`](i18n.md) |
+| Añadir o extender un idioma | [`I18N.md`](I18N.md) |
 | Ver la arquitectura técnica y las convenciones de código | [`tecnico.md`](tecnico.md) |
 | Entender la estructura de los minijuegos | [`minijuegos.md`](minijuegos.md) |
 | Probar la web | [`../../README.es.md`](../../README.es.md) — "Probarlo" |
