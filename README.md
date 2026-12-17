@@ -1,4 +1,4 @@
-# Ludia
+# <img src="assets/img/logo.svg" alt="" height="40"> Ludia
 
 > 🌐 **Other languages:** [Español](README.es.md)
 >

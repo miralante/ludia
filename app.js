@@ -17,8 +17,12 @@
   const queryLang = new URLSearchParams(location.search).get('lang');
   if (['es', 'en'].includes(queryLang)) settings.lang = queryLang;
   else if (!storedSettings || !['es', 'en'].includes(storedSettings.lang)) {
-    const primaryLanguage = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split(/[-_]/)[0];
-    settings.lang = primaryLanguage === 'es' ? 'es' : 'en';
+    /* The browser's languages in order: the first one we support wins (suite standard §2, decision 5). */
+    const browserLanguages = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    const browserLanguage = browserLanguages
+      .map((language) => String(language || '').toLowerCase().split(/[-_]/)[0])
+      .find((prefix) => prefix === 'es' || prefix === 'en');
+    settings.lang = browserLanguage || 'en';
   }
   /* Publish the resolved language to the shared picker's key. The picker
      reads `ludia:locale` on load to decide which language to show, and it

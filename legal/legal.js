@@ -12,8 +12,13 @@
       var saved = localStorage.getItem('ludia:locale');
       if (saved === 'es' || saved === 'en') return saved;
     } catch (_) {}
-    var nav = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split(/[-_]/)[0];
-    return nav === 'es' ? 'es' : 'en';
+    /* The browser's languages in order: the first one we support wins (suite standard §2, decision 5). */
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var prefix = String(list[i] || '').toLowerCase().split(/[-_]/)[0];
+      if (prefix === 'es' || prefix === 'en') return prefix;
+    }
+    return 'en';
   }
 
   function apply(lang) {

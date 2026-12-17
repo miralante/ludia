@@ -2,7 +2,7 @@
    registration scope. The server copy wins while online; the cache answers
    only when the network is unreachable. */
 'use strict';
-var VERSION = 'ludia-v120';
+var VERSION = 'ludia-v123';
 var FILES = [
   "./",
   "./app.js",
@@ -41,7 +41,7 @@ var FILES = [
   "./assets/fonts/nunito-variable.woff2",
   "./assets/fonts/Atkinson-OFL.txt",
   "./assets/fonts/Nunito-OFL.txt",
-  "./assets/img/icon.svg",
+  "./assets/img/logo.svg",
   "./assets/img/icon-192.png",
   "./assets/img/icon-512.png",
   "./manifest.json",
