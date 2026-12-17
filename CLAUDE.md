@@ -65,7 +65,7 @@ location.
 | Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
 | Project roles (user, support, build) and who reads what first | [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
 | Architecture, structure, APIs, tests, deploy | [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-| Internationalization | [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) |
+| Internationalization | [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) ↔ [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
 | Cloudflare deploy and CI | [`CI-CD.md`](CI-CD.md) |
 | AI agent operational flow | `CLAUDE.md` (this file) |
@@ -79,7 +79,7 @@ This repo may receive changes from the user and from several parallel
 sessions. Read the affected source files before editing; never
 overwrite in-flight work — re-read the file and reconcile if it
 changed since your last read. Update the canonical source for the
-topic, not a copy in `CLAUDE.md`. Keep `i18n` parity per the I18N
+topic, not a copy in `CLAUDE.md`. Keep `i18n` parity per the i18n
 docs.
 
 #### A.2.1 Session start
@@ -179,7 +179,7 @@ serving the old version after a deploy". Full contract:
 - **Content language: Spanish (`es`).** Spanish is the source of truth for the content (copy, lessons, activities, didactic text). The English version exists because the project is multilingual, and it must keep parity with Spanish.
 - **UI**: multilingual. Every visible string must exist in both `es` and `en`; UI text lives in `strings.<locale>.js` (or the equivalent locale files) and is never hardcoded in `app.js` or `index.html`.
 - **Product changes apply to all locales by default**: any change to product content must be applied to every supported locale, at minimum `es` and `en`. Never ship a product change that exists only in one language.
-- Full policy (App.i18n core, number/time formatting, recipe to add a locale): [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) and [`doc/en/technical.md`](doc/en/technical.md) §6.
+- Full policy (App.i18n core, number/time formatting, recipe to add a locale): [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) and [`doc/en/technical.md`](doc/en/technical.md) §6.
 
 ### B.3 Accessibility and public-facing wording
 **Interface rule (agents):** never write "discapacidad intelectual" or "intellectual disability" in anything the end user sees or hears: UI, strings, about and legal pages, voice, alt text, activity content. Use only the euphemism "usuario/persona tipo" there. The full term may appear in internal documents.
@@ -251,7 +251,7 @@ Every app follows the same general rewards policy; only what is rewarded and the
 - Achievements are milestones calculated from saved progress, from the app's own catalogue passed to `ApptonomiaAchievements.create`.
 - No pressure: no timers, day streaks, deadlines, lives or losses.
 - No comparison between people.
-- A new achievement is announced once, when the activity ends, with a neutral notice. There is no page to chase them.
+- A new achievement is announced once, when the activity ends, with a neutral notice. The About page may list them, read-only, and never pushes towards the next one.
 - Saved only on the device, with the date of the first time.
 - Shared engine: `assets/js/achievements-engine.js` (`window.ApptonomiaAchievements`), a byte-identical copy of `apptonomia/scripts/suite/achievements-engine.js`. Keep the copies in sync with `node apptonomia/scripts/suite/sync-achievements-engine.js --apply`.
 
@@ -403,7 +403,7 @@ Ludia ships a service worker (`sw.js`) that precaches the whole product; the bum
 
 In this app the interface rule covers the UI, `strings.*.js`, `about/`, `legal/`, voice, alt text and activity content. The rule for public surfaces is in [`doc/en/spec.md`](doc/en/spec.md) and the i18n docs.
 
-Full language reference: [`doc/en/I18N.md`](doc/en/I18N.md) · [`doc/es/I18N.md`](doc/es/I18N.md).
+Full language reference: [`doc/en/i18n.md`](doc/en/i18n.md) · [`doc/es/i18n.md`](doc/es/i18n.md).
 
 ### GEO, AEO and LLMO (this app)
 
