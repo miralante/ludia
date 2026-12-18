@@ -2,7 +2,7 @@
    registration scope. The server copy wins while online; the cache answers
    only when the network is unreachable. */
 'use strict';
-var VERSION = 'ludia-v125';
+var VERSION = 'ludia-v126';
 var FILES = [
   "./",
   "./app.js",
@@ -14,6 +14,7 @@ var FILES = [
   "./assets/js/i18n.js",
   "./assets/js/core.js",
   "./assets/js/locale-picker.js",
+  "./assets/js/locale-settings.js",
   /* External scripts that used to be inline <script> blocks. The CSP is
      `script-src self`, so they must stay external: locale-picker-config
      (the ludia:locale key, #settings link and high-contrast class) and
