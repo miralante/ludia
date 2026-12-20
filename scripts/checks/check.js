@@ -105,7 +105,11 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
   for (const m of read(file).matchAll(/\]\(([^)]+)\)/g)) {
     const target = m[1].split('#')[0];
     if (!target || /^(https?:|mailto:)/.test(target)) continue;
-    check(fs.existsSync(path.resolve(root, path.dirname(file), target)), file + ': broken doc link ' + target);
+    const resolved = path.resolve(root, path.dirname(file), target);
+    // A link that leaves this repository points into a sibling checkout. It is checked only where that
+    // checkout exists (a local clone of the suite); a lone CI checkout cannot verify it.
+    if (path.relative(root, resolved).startsWith('..') && !fs.existsSync(resolved)) continue;
+    check(fs.existsSync(resolved), file + ': broken doc link ' + target);
   }
 }
 const manifest = JSON.parse(read('manifest.json'));
