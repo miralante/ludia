@@ -28,15 +28,13 @@
     document.title = i18n.t('about.pageTitle');
   }
 
-  window.LocalePicker = window.LocalePicker || {};
-  window.LocalePicker.onChange = function (lang) {
-    if (lang !== 'es' && lang !== 'en') return;
-    try { localStorage.setItem('ludia:locale', lang); } catch (_) {}
-    var url = new URL(location.href);
-    url.searchParams.set('lang', lang);
-    history.replaceState(null, '', url);
-    apply(lang);
-  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function (lang) {
+      if (lang !== 'es' && lang !== 'en') return;
+      apply(lang);
+    });
+  });
 
   apply(detect());
 })();

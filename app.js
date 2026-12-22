@@ -21,14 +21,14 @@
   /* The shared picker stores the new language, then calls this hook. Apply it
      in place (no reload, no extra history entry) and keep ?lang= in step, so a
      reload opens the language the visitor picked. */
-  window.LocalePicker = window.LocalePicker || {};
-  window.LocalePicker.onChange = function (locale) {
-    if (!['es', 'en'].includes(locale) || lang === locale) return;
-    lang = locale;
-    const url = new URL(location.href); url.searchParams.set('lang', locale); history.replaceState(null, '', url);
-    i18n.apply();
-    render(false);
-  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function (locale) {
+      if (!['es', 'en'].includes(locale) || lang === locale) return;
+      lang = locale;
+      render(false);
+    });
+  });
   let progress = { lessons: [], exercises: {}, minigames: {} };
   const savedProgress = storage.read('progress', null);
   if (savedProgress && typeof savedProgress === 'object') {
