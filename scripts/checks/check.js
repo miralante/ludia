@@ -9,6 +9,8 @@ const exists = file => fs.existsSync(path.join(root, file));
 function walk(dir = '') {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(e => {
     if (e.name.startsWith('.tmp') || ['.git', '.claude', 'node_modules', '.cache', 'graphify-out', '.wrangler'].includes(e.name)) return [];
+    // A nested git checkout (worktree or clone) is another checkout, not part of this app.
+    if (e.isDirectory() && fs.existsSync(path.join(root, dir, e.name, '.git'))) return [];
     const file = path.posix.join(dir, e.name); return e.isDirectory() ? walk(file) : [file];
   });
 }

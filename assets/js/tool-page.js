@@ -101,5 +101,13 @@
   }
 
   window.addEventListener('hashchange', () => render(true));
+
+  /* Language change without a reload: repaint the page text and redraw this game from the same state. */
+  window.LocalePicker = window.LocalePicker || {};
+  window.LocalePicker.onChange = function (locale) {
+    document.documentElement.lang = locale;
+    App.i18n.apply();
+    render(false);
+  };
   render(false);
 }());

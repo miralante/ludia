@@ -8,37 +8,26 @@
   const t = (key, args) => i18n.t(key, args);
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const allExercises = lessons.flatMap(lesson => lesson.exercises.map(exercise => ({ ...exercise, lesson })));
-  const defaults = { lang: 'es', names: false, sounds: false };
+  const defaults = { names: false, sounds: false };
   const storedSettings = storage.read('settings', {});
   let settings = { ...defaults };
   if (storedSettings && typeof storedSettings === 'object') {
-    settings = { lang: storedSettings.lang === 'en' ? 'en' : 'es', names: storedSettings.names === true, sounds: storedSettings.sounds === true };
+    settings = { names: storedSettings.names === true, sounds: storedSettings.sounds === true };
   }
-  const queryLang = new URLSearchParams(location.search).get('lang');
-  if (['es', 'en'].includes(queryLang)) settings.lang = queryLang;
-  else if (!storedSettings || !['es', 'en'].includes(storedSettings.lang)) {
-    /* The browser's languages in order: the first one we support wins (suite standard §2, decision 5). */
-    const browserLanguages = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    const browserLanguage = browserLanguages
-      .map((language) => String(language || '').toLowerCase().split(/[-_]/)[0])
-      .find((prefix) => prefix === 'es' || prefix === 'en');
-    settings.lang = browserLanguage || 'en';
-  }
-  /* Publish the resolved language to the shared picker's key. The picker
-     reads `ludia:locale` on load to decide which language to show, and it
-     only ever writes it when the change came from its own dropdown — so
-     without this the header control could disagree with the page after a
-     first visit resolved the language from ?lang= or from the browser. */
-  try { localStorage.setItem('ludia:locale', settings.lang); } catch (_) {}
+  /* The language is the engine's, in the suite order (standard §2): ?lang=, then the
+     saved choice in ludia:locale, then the browser's languages, then en. The game
+     settings hold no language; a `lang` left in ludia:settings by an older version is ignored. */
+  let lang = i18n.locale();
   /* The shared picker stores the new language, then calls this hook. Apply it
      in place (no reload, no extra history entry) and keep ?lang= in step, so a
      reload opens the language the visitor picked. */
   window.LocalePicker = window.LocalePicker || {};
   window.LocalePicker.onChange = function (locale) {
-    if (!['es', 'en'].includes(locale) || settings.lang === locale) return;
-    settings.lang = locale;
+    if (!['es', 'en'].includes(locale) || lang === locale) return;
+    lang = locale;
     const url = new URL(location.href); url.searchParams.set('lang', locale); history.replaceState(null, '', url);
-    save('settings', settings); render(false);
+    i18n.apply();
+    render(false);
   };
   let progress = { lessons: [], exercises: {}, minigames: {} };
   const savedProgress = storage.read('progress', null);
@@ -89,7 +78,7 @@
   function link(key, hash, kind = '') { return `<a class="button ${kind}" href="#${hash}">${esc(t(key))}</a>`; }
   function breadcrumb(hash = 'home', key = 'nav.home') { return `<a class="breadcrumb" href="#${hash}"><span aria-hidden="true">←</span> ${esc(t(key))}</a>`; }
   function applySettings() {
-    document.documentElement.lang = settings.lang;
+    document.documentElement.lang = lang;
     sound.enabled = settings.sounds;
     if (!settings.sounds) sound.stop();
     document.documentElement.classList.toggle('piece-names', settings.names);
