@@ -3,7 +3,7 @@
   "docs": {
     "404.html": "cf4791979ea807bf6f93c65bf7963991dc7ba495879ac00f3da562f762d3dd7a",
     "CI-CD.app.md": "16e922902db69bd8f1754554068e6e02dd9a95e7d3e87ce345ce6d08f05f2bfb",
-    "CI-CD.md": "fcaddd8d6d7035e243c0696a9684dcfdf0e00f47599cd26bdf4c5f0a25efbb83",
+    "CI-CD.md": "74c46850576eb078d80f48e832bd26149eae2a68e7057f86582f4304bf9e3606",
     "CLAUDE.md": "f19d5ac5d3c516b90e53bffdcc17f7cf20686482a76af9560317d3c5b18c0602",
     "CODE_OF_CONDUCT.es.md": "65c8fa18922d848470f6d77d4f089996c1bd81601252daa0a719702ffa2081ba",
     "CODE_OF_CONDUCT.md": "7e86fb40262b6dae0c2287145f90b119cf1b06bc0f4809e8db53ba7777950879",
@@ -13,6 +13,7 @@
     "README.md": "fc61dad1c02af729558417ee4373e79d0ed8bdc903d548d9ee5f0b4281e82d4c",
     "SECURITY.es.md": "ce379e5d87f830f463389f2ec6b095b6bd8739095592865abeeb08e327d96712",
     "SECURITY.md": "e14cc60e4f7ccdbdebed78d1924782da34d525f5c3717642a4d252b380c0fc7b",
+    "assets/js/i18n.js": "4decd815b275a1ed0b716926440ed15c2b9cc3ee98605736f95b272cf7d4675a",
     "doc/en/roles.md": "bddf69b359a32fb0063c471a5f1a4d80be57f3dd3aa3b83f8077f5ce1b81cd73",
     "doc/es/roles.md": "fc815f1c5f238840f9ad48ef7ebbe3cc1cbec22ff98b9bc891e6682ae26acf9a",
     "tests/shape-smoke.spec.js": "533bd5ce66085903ca488ac4a5077418ca7c2cfc652483527b6d66508fb05f2d",
