@@ -2,6 +2,7 @@
   "note": "Written by apptonomia/scripts/suite/lock-suite-docs.js --lock. Records the protected documents as reviewed. Do not edit by hand.",
   "docs": {
     "404.html": "f0204c198c23802f193d7665c7e3a6d2b0a1d7e8785772b179ce3266c831b84c",
+    "AGENTS.md": "b8441c26f3f2392907a2bcfed1e8f0625901694994084921b887f2e76344804b",
     "CI-CD.app.md": "16e922902db69bd8f1754554068e6e02dd9a95e7d3e87ce345ce6d08f05f2bfb",
     "CI-CD.md": "707a457997af5599fe3b11813a74790e621773ae3dbdbbf6716f4fe7a7aa9825",
     "CLAUDE.md": "f19d5ac5d3c516b90e53bffdcc17f7cf20686482a76af9560317d3c5b18c0602",
@@ -13,6 +14,7 @@
     "README.md": "fc61dad1c02af729558417ee4373e79d0ed8bdc903d548d9ee5f0b4281e82d4c",
     "SECURITY.es.md": "633b3742569341fd229c56e2b04945e4c3706783e6de560df1ab89a083c1769b",
     "SECURITY.md": "3a6c9dde4c8dc2895fc6d90de0631a2ddea41bf5de78dc17ccfb78c91c9b8460",
+    "agent.md": "819042bc28921d5da9990ea8968a7b3c4f4f5fd856878e801292d89dd167419a",
     "assets/js/i18n.js": "4decd815b275a1ed0b716926440ed15c2b9cc3ee98605736f95b272cf7d4675a",
     "doc/en/roles.md": "bddf69b359a32fb0063c471a5f1a4d80be57f3dd3aa3b83f8077f5ce1b81cd73",
     "doc/es/roles.md": "fc815f1c5f238840f9ad48ef7ebbe3cc1cbec22ff98b9bc891e6682ae26acf9a",
