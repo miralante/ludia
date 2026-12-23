@@ -16,14 +16,24 @@
       "from": "scripts/suite/git-hooks/pre-push",
       "id": "437d379e4fb240135b800990044827aa37b877e5"
     },
+    ".github/actions/ui-setup/action.yml": {
+      "type": "copy",
+      "from": "doc/templates/.github/actions/ui-setup/action.yml",
+      "id": "80c48d892f1dd9ce4b6b2ff9b3460124baeeb95c"
+    },
     ".github/workflows/smoke-prod.yml": {
       "type": "rendered",
-      "id": "16e72f6dc4e1e47f05285920217d83bfd09d4f52"
+      "id": "2919aea7880714c0d943535b2d59a5873e7b6e21"
     },
     ".github/workflows/validate.yml": {
       "type": "copy",
       "from": "doc/templates/.github/workflows/validate.yml",
-      "id": "d829b61d3c99065176214957509f35ff4ff40fd2"
+      "id": "93052100120a373e4ce1ee70c4d38c042a89c256"
+    },
+    ".node-version": {
+      "type": "copy",
+      "from": "doc/templates/.node-version",
+      "id": "a45fd52cc5891570d6299fab38643103c3955474"
     },
     "404.html": {
       "type": "rendered",
@@ -36,12 +46,12 @@
     },
     "CI-CD.app.md": {
       "type": "rendered",
-      "id": "e7576331c82ee7c59c6b9e8833f602e8e0ca9164"
+      "id": "8776e148065720ec497d4cf8e57cc71156e35227"
     },
     "CI-CD.md": {
       "type": "copy",
       "from": "CI-CD.md",
-      "id": "9110cdc8ca1e4666dd51f2f33ab326b1c5835683"
+      "id": "4e8a8eb122a3712f7bb5d6d03b12c733937191de"
     },
     "CLAUDE.md": {
       "type": "reviewed",
@@ -148,6 +158,16 @@
       "from": "doc/es/roles.md",
       "id": "d513027aaaab8313a83811329a708e97a2f6a99a"
     },
+    "scripts/browser/contrast/discover-pages.mjs": {
+      "type": "copy",
+      "from": "scripts/suite/contrast/discover-pages.mjs",
+      "id": "b733e69d9b9d9d69dd72c3795e5ea609bf9cc88c"
+    },
+    "scripts/browser/contrast/measure.mjs": {
+      "type": "copy",
+      "from": "scripts/suite/contrast/measure.mjs",
+      "id": "5c828e46578e150c1262cfe4ea075cdf279eeb7f"
+    },
     "scripts/browser/header-test.js": {
       "type": "copy",
       "from": "scripts/suite/suite-header-test.js",
@@ -176,7 +196,12 @@
     "scripts/checks/check-config.js": {
       "type": "copy",
       "from": "scripts/suite/check-config.js",
-      "id": "bf7818e38b4356b7e0d748f83f0eea9c9e9d4b95"
+      "id": "57157f18a978c593c98c6c7374c49b73d15d6e56"
+    },
+    "scripts/checks/check-deploy.js": {
+      "type": "copy",
+      "from": "scripts/suite/check-deploy.js",
+      "id": "309a1bbbeb73a35f30766b8d247afccffe97d9e2"
     },
     "scripts/checks/check-secrets.js": {
       "type": "copy",

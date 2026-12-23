@@ -8,7 +8,7 @@ Rendered from the suite template `apptonomia/doc/templates/CI-CD.app.md` with th
 |---|---|
 | Worker name | `ludia` (`wrangler.toml`) |
 | Canonical URL | `https://ludia.apptonomia.uk` |
-| Fallback URL | `https://ludia.miralante.workers.dev`, the same Worker on `workers.dev` |
+| Fallback URL | None. The Worker does not answer on `workers.dev`. |
 | Custom domain set in | `wrangler.toml` (`routes` with `custom_domain = true`); the deployment provisions it in the Cloudflare account that owns the zone |
 
 ## Notes
