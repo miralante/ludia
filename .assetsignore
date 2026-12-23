@@ -1,31 +1,58 @@
-.git
-.github
-.claude
-doc
-scripts
-graphify-out
-AGENTS.md
-CLAUDE.md
-README*
-CONTRIBUTING*
-CODE_OF_CONDUCT*
-SECURITY*
-CLOUDFLARE.md
-app.config.json
-*.toml
-.gitignore
-.graphifyignore
-.wrangler
-node_modules
-.env*
-.dev.vars*
-.tmp*
-*.log
+# Files Cloudflare must NOT publish (wrangler static assets). Without this file
+# wrangler publishes the whole repo root: .git/, CLAUDE.md, doc/, scripts/...
+# Rule of thumb: would a visitor ever need this file to use the app? If not,
+# it goes below. The same file in every app: edit apptonomia/doc/templates/.assetsignore
+# and run scripts/suite/sync-whole-files.js --apply there.
+# Do not list _headers or _redirects: Cloudflare reads them and never serves them.
+
+# Hidden files and folders (.git, .github, .githooks, .claude, .env...)
+.*
+!.well-known/
 .assetsignore
-# Development files: Workers Builds installs and uploads from a clean clone.
+.git/
+.github/
+.claude/
+.wrangler/
+.dev/
+.graphifyignore
+**/.env*
+
+# Tooling, tests and documents
+node_modules/
+graphify-out*/
+doc/
+scripts/
+tests/
+test-results/
+playwright-report/
+audit-out/
+dev/null/
 *.md
+*.log
+*.bak
+*.toml
 package.json
 package-lock.json
+pnpm-lock.yaml
+yarn.lock
 playwright.config.js
-tests
-test-results
+app.config.json
+
+# Local servers and one-off scripts at the root
+/serve.js
+/audit_all.js
+/validate_all.js
+/fix-*.js
+/debug*.js
+/shot-*.png
+/_o.txt
+
+# Credentials, in case one is ever left in the folder
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.key
+**/credentials.json
+**/service-account*.json
+**/firebase-adminsdk*.json
+**/gha-creds-*.json
