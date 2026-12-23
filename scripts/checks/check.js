@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
+const { syntaxError } = require('./check-common.js');
 const root = path.resolve(__dirname, '..', '..');
 let count = 0; const failures = [];
 function check(condition, text) { count++; if (!condition) failures.push(text); }
@@ -18,8 +19,8 @@ const files = walk();
 for (const file of files) {
   check(fs.statSync(path.join(root, file)).size < 25 * 1024 * 1024, file + ': exceeds 25 MB');
   if (/\.(js|cjs)$/.test(file)) {
-    try { execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio: 'pipe' }); count++; }
-    catch (error) { failures.push(file + ': ' + String(error.stderr)); }
+    const problem = syntaxError(path.join(root, file));
+    if (problem) failures.push(file + ': ' + problem); else count++;
   }
 }
 const required = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'README.es.md', 'LICENSE', 'CONTRIBUTING.md', 'CONTRIBUTING.es.md', 'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.es.md', 'SECURITY.md', 'SECURITY.es.md', 'CI-CD.md', '_headers', '.assetsignore', 'wrangler.toml', '404.html', 'index.html', 'app.js', 'data.js', 'chess.js', 'minigames.js', 'manifest.json', 'sw.js', 'scripts/checks/check-version-bump.js', '.github/workflows/validate.yml', 'doc/en/index.md', 'doc/es/indice.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
