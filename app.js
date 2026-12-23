@@ -16,7 +16,8 @@
   }
   /* The language is the engine's, in the suite order (standard §2): ?lang=, then the
      saved choice in ludia:locale, then the browser's languages, then en. The game
-     settings hold no language; a `lang` left in ludia:settings by an older version is ignored. */
+     settings hold only names and sounds, and that object is rebuilt from those two fields when it is
+       saved, so a `lang` left in ludia:settings by an older version is dropped at the next save. */
   let lang = i18n.locale();
   /* The shared picker stores the new language, then calls this hook. Apply it
      in place (no reload, no extra history entry) and keep ?lang= in step, so a

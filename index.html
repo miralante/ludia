@@ -136,40 +136,14 @@
   <link rel="stylesheet" href="assets/css/game-boards.css">
   <link rel="stylesheet" href="assets/css/locale-picker.css">
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/core.js" defer></script>
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
-  <script src="data.js" defer></script>
-  <script src="chess.js" defer></script>
-  <script src="minigames.js" defer></script>
-  <script src="games/shared.js" defer></script>
-  <script src="games/tic-tac-toe.js" defer></script>
-  <script src="games/connect-four.js" defer></script>
-  <script src="games/battleship.js" defer></script>
-  <script src="games/sudoku.js" defer></script>
-  <script src="games/tetris.js" defer></script>
-  <script src="games/domino.js" defer></script>
-  <script src="games/checkers.js" defer></script>
-  <script src="games/curriculum.js" defer></script>
-  <script src="games/sudoku-content.js" defer></script>
-  <script src="games/tetris-content.js" defer></script>
-  <script src="games/domino-content.js" defer></script>
-  <script src="games/checkers-content.js" defer></script>
-  <script src="games/ui-strings.js" defer></script>
-  <script src="games/views.js" defer></script>
-  <script src="assets/js/achievements.js" defer></script>
-  <script src="games/sudoku-view.js" defer></script>
-  <script src="games/tetris-view.js" defer></script>
-  <script src="games/domino-view.js" defer></script>
-  <script src="games/checkers-view.js" defer></script>
-  <script src="ludia.js" defer></script>
-  <script src="app.js" defer></script>
   <!-- Locale picker config (must run BEFORE assets/js/locale-picker.js).
        External file: the CSP is `script-src 'self'`, so the inline
        block was dropped in production and the component fell back to
        its defaults. See assets/js/locale-picker-config.js -->
-<script src="assets/js/suite-chrome.js" defer></script>
   <script src="assets/js/locale-picker-config.js"></script>
+  <script src="assets/js/suite-chrome.js" defer></script>
   <script src="assets/js/locale-picker.js" defer></script>
 </head>
 <body data-suite-kind="home" data-suite-blocks>
@@ -201,5 +175,31 @@
      what pre-caches the app shell listed in FILES. See CLAUDE.md §B.1 for
      the cache contract and the bump-on-every-cached-file-change rule. -->
 <script src="assets/js/sw-register.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="data.js"></script>
+  <script src="chess.js"></script>
+  <script src="minigames.js"></script>
+  <script src="games/shared.js"></script>
+  <script src="games/tic-tac-toe.js"></script>
+  <script src="games/connect-four.js"></script>
+  <script src="games/battleship.js"></script>
+  <script src="games/sudoku.js"></script>
+  <script src="games/tetris.js"></script>
+  <script src="games/domino.js"></script>
+  <script src="games/checkers.js"></script>
+  <script src="games/curriculum.js"></script>
+  <script src="games/sudoku-content.js"></script>
+  <script src="games/tetris-content.js"></script>
+  <script src="games/domino-content.js"></script>
+  <script src="games/checkers-content.js"></script>
+  <script src="games/ui-strings.js"></script>
+  <script src="games/views.js"></script>
+  <script src="assets/js/achievements.js"></script>
+  <script src="games/sudoku-view.js"></script>
+  <script src="games/tetris-view.js"></script>
+  <script src="games/domino-view.js"></script>
+  <script src="games/checkers-view.js"></script>
+  <script src="ludia.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
