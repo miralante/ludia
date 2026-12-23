@@ -1,25 +1,9 @@
-/* Ludia — «Sobre la app». Aplica el idioma a los textos data-i18n.
-   Mismo orden que la app: ?lang=, luego el idioma guardado, luego el del navegador. */
+/* Ludia — «Protección de datos». Aplica el idioma a los textos data-i18n.
+   El idioma lo resuelve el motor compartido (App.i18n.locale()), como en toda la app. */
 (function () {
   'use strict';
   if (!window.App || !window.App.i18n) return;
   var i18n = window.App.i18n;
-
-  function detect() {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'es' || q === 'en') return q;
-    try {
-      var saved = localStorage.getItem('ludia:locale');
-      if (saved === 'es' || saved === 'en') return saved;
-    } catch (_) {}
-    /* The browser's languages in order: the first one we support wins (suite standard §2, decision 5). */
-    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) {
-      var prefix = String(list[i] || '').toLowerCase().split(/[-_]/)[0];
-      if (prefix === 'es' || prefix === 'en') return prefix;
-    }
-    return 'en';
-  }
 
   function apply(lang) {
     document.documentElement.lang = lang;
@@ -31,10 +15,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
     window.LocalePicker.repaint(function (lang) {
-      if (lang !== 'es' && lang !== 'en') return;
       apply(lang);
     });
   });
 
-  apply(detect());
+  apply(i18n.locale());
 })();
