@@ -15,7 +15,10 @@ doc/
 ├── es/
 │   ├── indice.md   ← Entry point, ES
 │   ├── roles.md    ← Project roles
-│   ├── spec.md     ← Product definition
+│   ├── spec.md                 ← Principios generales y mapa de los cuatro documentos
+│   ├── producto.md             ← Qué es la app: lo propio de este producto
+│   ├── diseno.md               ← Diseño e interfaz
+│   ├── accesibilidad.md        ← Accesibilidad y persona usuaria (común a la suite)
 │   ├── readme.md   ← Easy-read intro (audience-first)
 │   ├── tecnico.md  ← Technical architecture
 │   ├── i18n.md     ← Internationalisation (canonical, ES)
@@ -28,7 +31,10 @@ doc/
 └── en/
     ├── index.md    ← This file (entry point, EN)
     ├── roles.md    ← Project roles
-    ├── spec.md     ← Product definition
+    ├── spec.md                 ← General principles and map of the four documents
+    ├── product.md              ← What the app is: what belongs to this product
+    ├── design.md               ← Design and interface
+    ├── accessibility.md        ← Accessibility and the user (shared by the suite)
     ├── README.md   ← Easy-read intro (audience-first)
     ├── technical.md ← Technical architecture
     ├── i18n.md     ← Internationalisation (canonical, EN)
@@ -50,7 +56,10 @@ the license live at the repository root alongside
 
 | If you want to… | Start with |
 |---|---|
-| Understand what Ludia is and who it's for | [`spec.md`](spec.md) |
+| Learn the general principles of the suite | [`spec.md`](spec.md) |
+| Understand what Ludia is and who it is for | [`product.md`](product.md) |
+| See the design and the interface | [`design.md`](design.md) |
+| Learn the accessibility rules and who the user is | [`accessibility.md`](accessibility.md) |
 | 👤 End user or family member | [`readme.md`](readme.md) |
 | Know who participates in the project and how | [`roles.md`](roles.md) |
 | Add a new game | [`adding-games.md`](adding-games.md) |

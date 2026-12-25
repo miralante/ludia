@@ -29,7 +29,7 @@ en el dispositivo de la persona usuaria.
 Ludia es un **catálogo de juegos adaptados**: ocho juegos (tres en raya, cuatro en raya, guerra de barcos,
 sudoku visual, tetris, dominó, damas y ajedrez). Cada uno tiene su sección de reglas, ejercicios interactivos
 que las ensayan paso a paso y una partida local completa contra el motor integrado, o contra otra persona en
-el mismo dispositivo. La definición del producto está en [`doc/es/spec.md`](doc/es/spec.md).
+el mismo dispositivo. La definición del producto está en [`doc/es/producto.md`](doc/es/producto.md).
 
 Ludia es una de las siete apps de la suite **Miralante**; ver
 [🌐 La suite Miralante](#-la-suite-miralante--proyectos-del-grupo) más abajo.
@@ -77,7 +77,10 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 
 | Quiero… | Leer |
 |---|---|
-| Entender qué es Ludia y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
+| Conocer los principios generales de la suite | [`doc/es/spec.md`](doc/es/spec.md) |
+| Entender qué es Ludia y para quién es | [`doc/es/producto.md`](doc/es/producto.md) |
+| Ver el diseño y la interfaz | [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
 | Ver cómo está construida la app | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Añadir un juego nuevo | [`doc/es/anadir-juegos.md`](doc/es/anadir-juegos.md) |

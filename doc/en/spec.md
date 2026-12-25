@@ -1,77 +1,136 @@
-# Product: Ludia
+# Spec — Ludia
 
-## 1. Decisions
+> The general principles and the map of the documentation. The block between markers is the same in the
+> whole suite; only §1 belongs to this app.
+>
+> 🌐 **Other language:** [Español](../es/spec.md)
 
-Ludia evolves the original chess project into a platform of eight adapted games. The internal purpose
-remains supporting participation by people with intellectual disabilities through
-visual rules, straightforward actions and supported play. ES/EN name: Ludia.
-The checkout and hosting retain their earlier identifiers for continuity. Independent
-static PWA, no build or external runtime dependencies. Spanish editorial source
-with a complete English mirror.
+## 1. What Ludia is
 
-## 2. Journey
+A platform of **eight adapted games**: Tic-tac-toe, Connect four, Battleship, Visual sudoku, Tetris, Dominoes,
+Checkers and Chess. Each game is learned with visual rules, practised with exercises and played at the person's
+own pace.
 
-Home offers Tic-tac-toe, Connect four, Battleship, Visual sudoku, Tetris, Dominoes,
-Checkers and Chess. Every game has Rules, Exercises and Play, available immediately
-without gates or progress requirements. These visible phases follow the explicit
-Ludia request. The seven new games have 58 rules and 58 exercises with examples,
-checking, hints and feedback that remains until Next is selected.
-Chess retains 14 topics, 29 exercises, 12 challenges and all match options.
+The full definition is in [`product.md`](product.md).
 
-Progress and matches are saved separately per game. Errors, timings, streaks and
-comparisons are not stored. Viewing rules does not demonstrate mastery; solving
-an exercise does not establish transfer. Hints, repeating and undo are available.
-Turn-based games offer a local opponent or two people, except Battleship which
-uses a local opponent. Sudoku and Tetris are solo games. Opponent difficulty is
-selectable where supported. Chess preserves its original local opponent.
+<!-- suite:spec:begin -->
+## 2. General principles
 
-Tetris starts in manual step mode. Automatic falling is optional, has two speeds
-and can be paused. Hiding the tab or leaving the game stops it. Targets of 5 or
-10 rows are optional. Game sounds start off. There is no narration.
+They hold for every app of the Miralante suite. If a task clashes with a principle, the principle wins.
+What belongs to one app is decided in its `product.md`, never against this list.
 
-## 3. Principles
+### 2.1 Mistakes never punish
 
-Easy-read guidance from UNE 153101:2018 EX and Inclusion Europe: short sentences,
-one concept at a time, chess vocabulary explained before use.
-**WCAG AA minimum, AAA wherever possible**: target text contrast 7:1, visible focus,
-information beyond color alone, keyboard access, large-control board alternatives,
-responsive layout and no mandatory animations. Pieces have accessible names.
+- A mistake takes away no stars, no progress and nothing else the person has earned.
+- The response to a mistake is encouragement and a hint, never a telling-off or a mark.
+- The person can try again without limit.
 
-No infantilizing or labeling users in product copy. No pressure, penalties, public
-scores, time limits or variable rewards. No therapeutic claims. Validate comprehension
-and independence with people before claiming easy-read compliance or effectiveness.
+### 2.2 No pressure
 
-## 4. Limits
+- There are no timers, countdowns or time limits.
+- How long the person takes is not measured or shown. They set the pace.
+- They can leave at any moment without losing what they have done.
 
-**Interface rule (for agents and people):** the end user has an intellectual disability. The words "discapacidad intelectual" and "intellectual disability" must not appear in any text the user can see or hear: UI, `strings.*.js`, about and legal pages, settings, error messages, visible titles and metadata, alt text, text-to-speech and mini-game content. Those surfaces use only the euphemism "usuario/persona tipo". Apply this whenever product is created or changed; internal documentation uses the real term.
+### 2.3 Easy read always
 
-**Product orientation:** the product is built for people with intellectual disability. Every decision on content, navigation, reading and accessibility is first judged by whether that person can understand and use it autonomously.
+- Short sentences, one idea per sentence and everyday words, following UNE 153101:2018 EX.
+- Understanding comes before technical precision.
+- Full rules: [`accessibility.md`](accessibility.md) §2.
 
-The local opponent uses very shallow evaluation, not competitive training. Rules
-include special moves, checkmate, stalemate, common material draws, repetition and
-50/75-move rules. Tournament claims made before an announced future move are not
-implemented: draw claims concern the position already reached. No arbiter, clock,
-agreement draws or exhaustive dead-position detection. See the technical guide.
-Special-rule lessons can be repeated without blocking introductory play.
+### 2.4 Privacy by default
 
-The support guide proposes qualitative observation, not diagnosis.
+- No sign-up, no cookies, no analytics and no advertising.
+- Progress is saved **only on the device** and never leaves it.
+- What has been earned is saved. Mistakes, times, comparisons with other people and profiles that
+  identify someone are not.
+- The person can delete their data from the settings.
 
-## 5. Mini-games (v2)
+### 2.5 Accessibility from the start
 
-Twelve optional challenges in Challenges, also linked from Home.
-Four movement goals on 4 × 4 boards, four paths/captures on 6 × 6 boards, and four
-king-protection situations on full boards with few pieces. See [mini-games](mini-games.md).
-The first eight explicitly simplify rules: one movable piece, stationary other
-pieces, no turns, check or opponent. Piece movement and capture geometry is preserved.
-The last four challenges enforce check rules.
+- WCAG AA minimum, AAA whenever possible.
+- The 13 interface rules are mandatory in any change: [`accessibility.md`](accessibility.md) §4.
 
-The first group initially shows destinations; later groups offer them on request.
-People can show destinations or ask for a hint at any time. There are no level gates
-or automatic ability-based adjustments. Hints find a path from the current position;
-all valid solutions are accepted. Only completed goals (supported/independent) extend
-existing local progress. Errors, attempts and mini-game move histories are not saved.
+### 2.6 Rewards: one common policy
 
-## Sound
+Each app defines only what it rewards and with which milestones. The policy does not change from one app
+to another.
 
-No narration or speech synthesis. Short game sounds are optional and off by default.
-Visual confirmation is always present.
+1. **Stars.** One is earned on completing an activity, deck or round. They are never subtracted. The
+   shared stars engine works out the progress text.
+2. **Achievements.** They are milestones worked out from the saved progress. They are not a second
+   currency and do not force anyone to do anything extra.
+3. **No pressure.** No reward uses timers, day streaks, deadlines, lives or losses.
+4. **No comparison.** There are no leaderboards or scores between people.
+5. **When they show.** A new achievement is announced once, at the end of the activity that earns it,
+   with a neutral notice made of text and an icon. There is no page for chasing
+   them, and they do not appear on information pages such as "About the app".
+6. **Storage.** Only on the device, with the date of the first time.
+7. **Shared engines.** Stars and achievements use the shared engines of the suite; no app copies their
+   logic.
+
+### 2.7 Learning something useful
+
+- **Teach before asking**: first what it is for and how it is done, then the practice.
+- Examples come from real life and use only what has already been taught.
+- At the end, when it helps, one sentence says where the learning is used outside the app.
+- The game encourages practice; it never hides or delays what has to be understood.
+
+### 2.8 Honest communication
+
+The app informs and encourages. It does not push. These patterns are **forbidden** in the whole suite,
+and the list is closed:
+
+| Pattern | An example that cannot appear |
+|---|---|
+| **Scarcity** | "Only 1 left", "last chance" |
+| **False urgency** | "Hurry up", a countdown |
+| **Social proof as pressure** | Leaderboards, "other people have already done it" |
+| **Fear of missing out** | "Don't lose your streak", "we miss you" notices |
+| **Deception** | Forced sign-up, pre-ticked boxes, hidden costs, false alerts |
+| **Fear of losing what was earned** | "You had 5 stars and lost 2" |
+
+The tone is calm and predictable.
+
+### 2.9 Autonomy
+
+- The person uses the app on their own. If someone has to explain it, the design has failed.
+- It works without an account, without cost and, in the apps, without a connection.
+- The person decides what to do, when to stop and which aids to turn on.
+
+### 2.10 Sober technology
+
+- HTML, CSS and JavaScript with no frameworks, no build step and no dependencies at run time.
+- No calls to third parties while it is being used.
+- No generative AI or chatbots in the product: the content is fixed and reviewed.
+
+### 2.11 Respect for the person who uses it
+
+- The product says nothing about who uses it: zero mentions of disability, therapy or minors.
+- In public, "usuario/persona tipo" is written. Full rules:
+  [`accessibility.md`](accessibility.md) §6 and §7.
+
+## 3. The four documents
+
+This document says **which principles are not broken**. The detail is in four documents, and each rule
+lives in only one of them:
+
+| Document | The question it answers | Who owns it |
+|---|---|---|
+| [`product.md`](product.md) | What is this app, what does it offer and what does it not do? | Each app |
+| [`design.md`](design.md) | What are its screens and components like? | Each app, with a common block |
+| [`technical.md`](technical.md) | How is it built? | Each app, with a common block |
+| [`accessibility.md`](accessibility.md) | Who is it for, and what does that demand? | The same in the whole suite |
+
+Two subjects have their own document and are not repeated in the ones above: languages, in
+[`i18n.md`](i18n.md), and integration, deployment and cache, in [`CI-CD.md`](../../CI-CD.md).
+
+## 4. When a change is right
+
+1. The person can still use the app on their own.
+2. It meets [`accessibility.md`](accessibility.md): level AA and the 13 rules.
+3. It adds no pressure, no punishment and none of the patterns in §2.8.
+4. It collects no new data that identifies someone.
+5. The new text is in every language of the app.
+6. What already worked still works, offline too where the app offers it.
+7. It also meets what the app's `product.md` asks for.
+<!-- suite:spec:end -->

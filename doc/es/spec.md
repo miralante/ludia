@@ -1,82 +1,138 @@
-# Producto: Ludia
+# Spec — Ludia
 
-## 1. Decisiones
+> Los principios generales y el mapa de la documentación. El bloque entre marcas es el mismo en toda la
+> suite; solo §1 es de esta app.
+>
+> 🌐 **Other language:** [English](../en/spec.md)
 
-Ludia convierte el proyecto de ajedrez original en una plataforma de ocho juegos adaptados. El objetivo
-interno sigue siendo apoyar la participación de personas con discapacidad
-intelectual mediante reglas visuales, acciones sencillas y juego acompañado.
-Nombre ES/EN: Ludia. El proyecto y el alojamiento conservan los identificadores
-anteriores para mantener la continuidad. PWA estática, independiente, sin build
-ni dependencias externas. Español como fuente editorial y espejo inglés completo.
+## 1. Qué es Ludia
 
-## 2. Recorrido
+Una plataforma de **ocho juegos adaptados**: Tres en raya, Cuatro en raya, Guerra de barcos, Sudoku visual,
+Tetris, Dominó, Damas y Ajedrez. Cada juego se aprende con reglas visuales, se practica con ejercicios y se
+juega al ritmo de la persona.
 
-Inicio presenta Tres en raya, Cuatro en raya, Guerra de barcos, Sudoku visual,
-Tetris, Dominó, Damas y Ajedrez. Cada juego tiene Reglas, Ejercicios y Jugar,
-accesibles desde el primer momento, sin bloqueos ni requisitos de progreso.
-Esta separación visible responde a la petición explícita para Ludia.
-Los siete juegos nuevos tienen 58 reglas y 58 ejercicios con ejemplos,
-comprobación, pistas y respuesta visible hasta pulsar Siguiente.
-Ajedrez conserva 14 temas, 29 ejercicios, 12 retos y todas sus partidas.
+La definición completa está en [`producto.md`](producto.md).
 
-La partida y el progreso se guardan por juego. No se guardan errores, tiempos,
-rachas ni comparaciones. Ver reglas no demuestra dominio ni resolver un ejercicio
-demuestra transferencia. Las pistas son opcionales. Se puede repetir y deshacer.
-Las partidas por turnos permiten rival local o dos personas, salvo Barcos que usa
-rival local. Sudoku y Tetris son individuales. El rival tiene dos niveles cuando
-el juego permite elegirlo. El ajedrez conserva su rival original.
+<!-- suite:spec:begin -->
+## 2. Principios generales
 
-Tetris empieza paso a paso. La caída automática es opcional, tiene dos velocidades
-y pausa. Ocultar la pestaña o salir del juego la detiene. Las metas de 5 o 10 filas
-son opcionales. Los sonidos empiezan apagados. No hay narración.
+Valen para todas las apps de la suite Miralante. Si una tarea choca con un principio, gana el
+principio. Lo que es propio de una app se decide en su `producto.md`, nunca en contra de esta lista.
 
-## 3. Principios
+### 2.1 El error nunca castiga
 
-Lectura fácil según las pautas de UNE 153101:2018 EX e Inclusion Europe. Frases cortas,
-un concepto cada vez y términos de ajedrez explicados antes de usarse.
-**WCAG AA mínimo, AAA siempre que sea posible**: contraste de texto de objetivo 7:1,
-foco visible, información que no depende solo del color, teclado, alternativas al
-tablero con controles grandes, diseño responsive y ausencia de animaciones obligatorias.
-Las piezas claras/oscuras tienen formas equivalentes y nombres accesibles.
+- Fallar no resta estrellas, progreso ni nada que la persona haya ganado.
+- La respuesta a un fallo es ánimo y una pista, nunca una bronca ni una nota.
+- Se puede volver a intentar sin límite.
 
-No infantilizar, clasificar ni etiquetar a la persona en la interfaz. No presión,
-penalización, puntuaciones públicas, límites de tiempo ni recompensas variables.
-No promesas terapéuticas. Validar comprensión y autonomía con personas antes de
-atribuir cumplimiento de lectura fácil o eficacia a la aplicación.
+### 2.2 Sin presión
 
-## 4. Límites
+- No hay cronómetros, cuentas atrás ni límites de tiempo.
+- No se mide ni se enseña cuánto tarda la persona. El ritmo lo pone ella.
+- Se puede salir en cualquier momento sin perder lo hecho.
 
-**Regla de interfaz (para agentes y personas):** la persona usuaria tiene discapacidad intelectual. Las palabras «discapacidad intelectual» y «discapacitado/a intelectual» no pueden aparecer en ningún texto que ella pueda ver u oír: interfaz, `strings.*.js`, páginas about y legal, ajustes, mensajes de error, títulos y metadatos visibles, texto alternativo, lectura en voz alta ni contenido de los minijuegos. En esas superficies se usa solo el eufemismo «usuario/persona tipo». Esta regla se cumple al crear o cambiar producto; la documentación interna sí usa «discapacidad intelectual».
+### 2.3 Lectura fácil siempre
 
-**Orientación del producto:** el producto se construye para personas con discapacidad intelectual. Cada decisión sobre contenido, navegación, lectura y accesibilidad se evalúa primero según si esa persona la entiende y la puede usar de forma autónoma.
+- Frases cortas, una idea por frase y palabras cotidianas, según UNE 153101:2018 EX.
+- Comprender manda sobre la precisión técnica.
+- Reglas completas: [`accesibilidad.md`](accesibilidad.md) §2.
 
-Motor local de apoyo de búsqueda muy superficial. No pretende ser un entrenador
-competitivo. Incluye reglas especiales, jaque mate, ahogado, tablas materiales
-habituales, repetición y reglas de 50/75 movimientos. La reclamación previa a una
-jugada anunciada de torneo no se implementa; se pide tablas en una posición ya
-alcanzada. No hay árbitro, reloj, acuerdo de tablas ni detección general de todas
-las posiciones muertas. Ver referencia técnica. Lecciones sobre reglas especiales
-se pueden repetir sin condicionar el acceso a los primeros pasos.
+### 2.4 Privacidad por defecto
 
-La guía de acompañamiento propone comprobación cualitativa, no un diagnóstico.
+- Sin registro, sin cookies, sin analítica y sin publicidad.
+- El progreso se guarda **solo en el dispositivo** y nunca sale de él.
+- Se guarda lo que se ha ganado. No se guardan fallos, tiempos, comparaciones con otras personas ni
+  perfiles que identifiquen a alguien.
+- La persona puede borrar sus datos desde los ajustes.
 
-## 5. Minijuegos (v2)
+### 2.5 Accesibilidad desde el principio
 
-Doce retos opcionales en Retos, accesibles también desde Inicio.
-Cuatro metas de movimiento en 4 × 4, cuatro caminos/capturas en 6 × 6 y cuatro
-situaciones de protección del rey en 8 × 8 con pocas piezas. Ver [minijuegos](minijuegos.md).
-Las reglas se simplifican explícitamente en los ocho primeros retos: una pieza móvil,
-piezas restantes quietas, sin turnos, jaque ni rival. Se conserva la geometría de
-movimiento y captura de cada pieza. Los cuatro retos finales respetan el jaque.
+- WCAG AA mínimo, AAA siempre que sea posible.
+- Las 13 reglas de interfaz son obligatorias en cualquier cambio:
+  [`accesibilidad.md`](accesibilidad.md) §4.
 
-La progresión propone ayudas visibles en el primer grupo y opcionales después.
-La persona puede mostrar destinos o pedir una pista en cualquier momento. No hay
-bloqueos por nivel ni ajuste automático basado en supuesta capacidad. Las pistas
-buscan un camino desde la posición actual; se aceptan todos los caminos válidos.
-Solo se añade el logro por reto al progreso local existente, con uso de pistas interno.
-No se guardan errores, intentos ni trayectorias de minijuegos.
+### 2.6 Recompensas: una política común
 
-## Sonido
+Cada app define solo qué premia y con qué hitos. La política no cambia de una app a otra.
 
-No hay narración ni síntesis de voz. Los sonidos breves de juego son opcionales,
-desactivados por defecto, y nunca sustituyen la confirmación visual.
+1. **Estrellas.** Se gana una al completar una actividad, baraja o ronda. Nunca se restan. El texto de
+   progreso lo calcula el motor común de estrellas.
+2. **Logros.** Son hitos calculados a partir del progreso guardado. No son una segunda moneda ni obligan
+   a hacer nada extra.
+3. **Sin presión.** Ninguna recompensa usa cronómetros, rachas de días, plazos, vidas ni pérdidas.
+4. **Sin comparación.** No hay clasificaciones ni marcadores entre personas.
+5. **Cuándo se muestran.** Un logro nuevo se anuncia una sola vez, al terminar la actividad que lo
+   consigue, con un aviso neutro de texto e icono. No hay una página para perseguirlos
+   ni aparecen en páginas informativas como "Sobre la app".
+6. **Guardado.** Solo en el dispositivo, con la fecha de la primera vez.
+7. **Motores comunes.** Estrellas y logros usan los motores compartidos de la suite; ninguna app copia
+   su lógica.
+
+### 2.7 Aprender algo que sirva
+
+- **Enseñar antes de preguntar**: primero para qué sirve y cómo se hace, después la práctica.
+- Los ejemplos salen de la vida real y usan solo lo que ya se ha enseñado.
+- Al terminar, cuando aporta, una frase dice dónde se usa lo aprendido fuera de la app.
+- El juego anima a practicar; nunca tapa ni retrasa lo que hay que entender.
+
+### 2.8 Comunicación honesta
+
+La app informa y anima. No empuja. Estos patrones están **prohibidos** en toda la suite, y la lista es
+cerrada:
+
+| Patrón | Ejemplo que no puede aparecer |
+|---|---|
+| **Escasez** | "Solo queda 1", "última oportunidad" |
+| **Falsa urgencia** | "Date prisa", una cuenta atrás |
+| **Prueba social como presión** | Clasificaciones, "otras personas ya lo han hecho" |
+| **Miedo a perderse algo** | "No pierdas tu racha", avisos de "te echamos de menos" |
+| **Engaño** | Registro forzado, casillas ya marcadas, costes ocultos, alertas falsas |
+| **Miedo a perder lo ganado** | "Tenías 5 estrellas y has perdido 2" |
+
+El tono es tranquilo y predecible.
+
+### 2.9 Autonomía
+
+- La persona usa la app sola. Si necesita que alguien se la explique, el diseño ha fallado.
+- Funciona sin cuenta, sin coste y, en las apps, sin conexión.
+- La persona decide qué hace, cuándo para y qué ayudas activa.
+
+### 2.10 Tecnología sobria
+
+- HTML, CSS y JavaScript sin frameworks, sin paso de build y sin dependencias al ejecutarse.
+- Sin llamadas a terceros mientras se usa.
+- Sin IA generativa ni chatbots en el producto: el contenido es fijo y está revisado.
+
+### 2.11 Respeto a quien la usa
+
+- El producto no dice nada sobre quién lo usa: cero menciones a la discapacidad, la terapia o los
+  menores.
+- En público se escribe "usuario/persona tipo". Reglas completas:
+  [`accesibilidad.md`](accesibilidad.md) §6 y §7.
+
+## 3. Los cuatro documentos
+
+Este documento dice **qué principios no se rompen**. El detalle está en cuatro documentos, y cada regla
+vive en uno solo:
+
+| Documento | Pregunta que responde | De quién es |
+|---|---|---|
+| [`producto.md`](producto.md) | ¿Qué es esta app, qué ofrece y qué no hace? | De cada app |
+| [`diseno.md`](diseno.md) | ¿Cómo son sus pantallas y sus componentes? | De cada app, con un bloque común |
+| [`tecnico.md`](tecnico.md) | ¿Cómo está construida? | De cada app, con un bloque común |
+| [`accesibilidad.md`](accesibilidad.md) | ¿Para quién es y qué exige eso? | Igual en toda la suite |
+
+Dos temas tienen documento propio y no se repiten en los anteriores: los idiomas, en
+[`i18n.md`](i18n.md), y la integración, el despliegue y la caché, en
+[`CI-CD.md`](../../CI-CD.md).
+
+## 4. Cuándo un cambio está bien
+
+1. La persona puede seguir usando la app sola.
+2. Cumple [`accesibilidad.md`](accesibilidad.md): nivel AA y las 13 reglas.
+3. No añade presión, castigos ni ninguno de los patrones de §2.8.
+4. No recoge ningún dato nuevo que identifique a alguien.
+5. El texto nuevo está en todos los idiomas de la app.
+6. Lo que ya funcionaba sigue funcionando, también sin conexión donde la app lo ofrece.
+7. Cumple además lo que pide el `producto.md` de la app.
+<!-- suite:spec:end -->
