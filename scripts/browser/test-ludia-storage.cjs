@@ -9,7 +9,7 @@ const url=process.env.LUDIA_TEST_URL||'http://127.0.0.1:8080/';
  const go=async hash=>{await page.goto(url+'#'+hash);await page.locator('main h1').waitFor();};
  try{
   await go('home');await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  const files=fs.readFileSync(path.resolve(__dirname, '..', '..', 'sw.js'),'utf8').match(/var ARCHIVOS = \[([\s\S]*?)\];/)[1];const expected=JSON.parse('['+files+']');
+  const files=fs.readFileSync(path.resolve(__dirname, '..', '..', 'sw.js'),'utf8').match(/var FILES = \[([\s\S]*?)\];/)[1];const expected=JSON.parse('['+files+']');
   const cached=await page.evaluate(async()=>{const name=(await caches.keys()).find(k=>k.startsWith('ludia-v'));return(await(await caches.open(name)).keys()).map(r=>new URL(r.url).pathname);});
   for(const asset of expected)assert.ok(cached.includes(new URL(asset,url).pathname),'Uncached '+asset);
   await context.setOffline(true);await go('home');assert.equal(await page.locator('.game-card').count(),8);

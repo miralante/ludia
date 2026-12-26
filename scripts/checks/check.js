@@ -72,7 +72,7 @@ const html = read('index.html'), app = read('app.js');
 for (const match of (html + app).matchAll(/(?:data-i18n="|\bt\(')([\w.-]+)(?:"|'\s*[,\)])/g)) check(keys.includes(match[1]), 'Unknown literal translation ' + match[1]);
 check(!/speechSynthesis|SpeechSynthesisUtterance|\btts\b/.test(app + read('assets/js/core.js')), 'Narration must not return');
 const sw = read('sw.js');
-const swEntries = sw.match(/var (?:ARCHIVOS|FILES) = \[([\s\S]*?)\];/);
+const swEntries = sw.match(/var FILES = \[([\s\S]*?)\];/);
 check(swEntries, 'Missing SW precache manifest');
 const entries = [...swEntries[1].matchAll(/"(.+?)"/g)].map(m => m[1]);
 check(/var VERSION = 'ludia-v\d+'/.test(sw), 'Missing semantic SW version');
