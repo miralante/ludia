@@ -97,6 +97,7 @@
 
   if (game) {
     document.getElementById('activityTitle').textContent = pick(game.title);
+    document.title = pick(game.title) + ' — Ludia';
     instruction.textContent = pick(game.description);
   }
 

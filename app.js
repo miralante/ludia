@@ -83,7 +83,8 @@
     sound.enabled = settings.sounds;
     if (!settings.sounds) sound.stop();
     document.documentElement.classList.toggle('piece-names', settings.names);
-    document.title = t('app.title');
+    /* The chess page (tools/chess/) has its own title; the catalogue, the app's. */
+    document.title = document.getElementById('activityTitle') ? t('ludia.chess') + ' — Ludia' : t('app.title');
     document.querySelector('meta[name="description"]').content = t('app.description');
     document.querySelector('.chess-navigation').setAttribute('aria-label', t('ludia.chess'));
     syncNotices();

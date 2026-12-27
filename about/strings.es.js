@@ -1,5 +1,6 @@
 /* Ludia — Sobre la app (ES). Adaptado de la plantilla de Apptonomia. */
 window.App.i18n.register({
+  "indexAria": "Índice de esta página",
   "about": {
     "pageTitle": "Ludia — Sobre la app",
     "heading": "Sobre la app",

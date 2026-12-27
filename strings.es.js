@@ -405,6 +405,7 @@ window.App.i18n.register({
     "suite": "Más apps de Apptonomia"
   },
   "common": {
+    "progress": "Progreso",
     "back": "Volver",
     "next": "Siguiente",
     "previous": "Anterior",
