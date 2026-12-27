@@ -152,7 +152,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "faa1b1ed20255695c6aa9c83a6c8bb226ff5dc0c"
+      "id": "3efd42dd403f546820350afc9cd3eb33111ae746"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -181,7 +181,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "d94c847eaa65d1b20ce29284c8e2fe3964707fe8"
+      "id": "dccfd909b598e7f59134d30846aa6babc9406025"
     },
     "doc/es/roles.md": {
       "type": "copy",
@@ -276,7 +276,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "e8eced633a3a25096ff4bc320f32173ba13b30e9"
+      "id": "1e25df574f090ec8418bcc43cd16f8838f3999e4"
     },
     "scripts/checks/run-checks.js": {
       "type": "copy",

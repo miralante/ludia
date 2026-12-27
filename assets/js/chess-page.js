@@ -8,7 +8,6 @@
   const bar = document.getElementById('progressBar');
   const fill = document.getElementById('progressFill');
   const instruction = document.getElementById('instruction');
-  const pick = pair => Array.isArray(pair) ? pair[App.i18n.locale() === 'en' ? 1 : 0] : String(pair || '');
 
   function showProgress(parts) {
     const lesson = parts[0] === 'lesson' ? window.LudiaLessons.find(l => l.id === parts[1]) : null;
@@ -32,8 +31,8 @@
     showProgress(parts);
   }
 
-  instruction.textContent = pick(window.LudiaCopy.chessDesc);
-  document.getElementById('activityTitle').textContent = pick(window.LudiaCopy.chess);
+  instruction.textContent = App.i18n.t('chessDesc');
+  document.getElementById('activityTitle').textContent = App.i18n.t('chess');
   window.addEventListener('hashchange', guard);
   guard();
 }());

@@ -2,7 +2,7 @@
    registration scope. The server copy wins while online; the cache answers
    only when the network is unreachable. */
 'use strict';
-var VERSION = 'ludia-v146';
+var VERSION = 'ludia-v147';
 var FILES = [
   "./",
   "./app.js",
@@ -66,6 +66,8 @@ var FILES = [
   "./games/domino-view.js",
   "./games/domino.js",
   "./games/shared.js",
+  "./games/strings.en.js",
+  "./games/strings.es.js",
   "./games/sudoku-content.js",
   "./games/sudoku-view.js",
   "./games/sudoku.js",
@@ -73,7 +75,6 @@ var FILES = [
   "./games/tetris-view.js",
   "./games/tetris.js",
   "./games/tic-tac-toe.js",
-  "./games/ui-strings.js",
   "./games/views.js"
 ];
 var SCOPE = encodeURIComponent(self.registration.scope);

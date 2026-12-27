@@ -25,7 +25,8 @@ Tetris, sudoku, domino or checkers files as examples. No build step is involved.
    `LudiaAction` and `LudiaHint`. `api.commit(action)` manages match history;
    `api.tryExercise(action)` checks an exercise. `api.grid` provides labelled
    cells and arrow-key navigation. Use the shared `api.button`, `t`, `esc` and
-   `tr` helpers. All new shared copy goes in `LudiaCopy` as bilingual pairs.
+   `tr` helpers. All new shared copy goes in
+   `games/strings.es.js` and `games/strings.en.js`, with the same key in both.
 6. Add the scripts to `index.html`: engines before content, base curriculum
    before game content, shared views before game views, all before `ludia.js`.
    Add a catalogue illustration in `illustration` in `ludia.js`; the catalogue,

@@ -1,9 +1,6 @@
 (function(){
   'use strict';
   const g=window.LudiaGames.get('checkers');let show=true;
-  Object.assign(window.LudiaCopy,{
-    startingPieces:['Piezas al empezar','Starting pieces'],fewCheckers:['Pocas fichas · 3 por persona','A few pieces · 3 each'],fullCheckers:['Todas las fichas · 12 por persona','All pieces · 12 each'],checkersVariant:['Damas inglesas · 8 × 8','English checkers · 8 × 8'],lightPiece:['ficha clara','light piece'],darkPiece:['ficha oscura','dark piece'],lightKing:['dama clara','light king'],darkKing:['dama oscura','dark king'],destination:['destino posible','possible destination'],selectedPiece:['seleccionada','selected'],captureRequired:['Hay una captura. Debes hacer un salto.','A capture is available. You must jump.'],continueJump:['Sigue saltando con la misma ficha.','Keep jumping with the same piece.'],selectChecker:['Elige una ficha y después su destino.','Choose a piece, then its destination.'],checkerHint:['Mueve de {from} a {to}.','Move from {from} to {to}.'],moveWithLists:['Mover con listas','Move with lists'],from:['Desde','From'],to:['Hasta','To'],movePiece:['Mover ficha','Move piece'],chooseFrom:['Elige una ficha','Choose a piece'],chooseTo:['Elige un destino','Choose a destination'],checkersCount:['Fichas: {n} claras y {m} oscuras','Pieces: {n} light and {m} dark'],kingMark:['La corona marca una dama.','The crown marks a king.']
-  });
   const coord=at=>'abcdefgh'[at%8]+(8-Math.floor(at/8));
   const pieceKey=p=>({1:'lightPiece',2:'lightKing',3:'darkPiece',4:'darkKing'}[p]);
   window.LudiaOptions.checkers=({t,esc})=>`<p class="variant-note">${esc(t('checkersVariant'))}</p><label>${esc(t('startingPieces'))}<select name="setup"><option value="few">${esc(t('fewCheckers'))}</option><option value="full">${esc(t('fullCheckers'))}</option></select></label>`;

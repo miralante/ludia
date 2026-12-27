@@ -26,7 +26,7 @@ ofrecen ejemplos completos. No hay paso de compilación.
    `LudiaAction` y `LudiaHint`. `api.commit(action)` gestiona la partida;
    `api.tryExercise(action)` comprueba ejercicios. `api.grid` incluye nombres
    de casillas y navegación con flechas. Usa `api.button`, `t`, `esc` y `tr`.
-   Añade el texto común a `LudiaCopy` con ambas traducciones.
+   Añade el texto común a `games/strings.es.js` y `games/strings.en.js`, con la misma clave.
 6. Carga los archivos en `index.html`: motores antes de contenido, contenido
    base antes del específico, vistas base antes de las específicas y todo antes
    de `ludia.js`. Añade una ilustración al catálogo en `illustration` de

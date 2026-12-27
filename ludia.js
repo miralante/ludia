@@ -9,7 +9,9 @@
   const locale = () => window.App.i18n.locale() === 'en' ? 1 : 0;
   const tr = pair => Array.isArray(pair) ? pair[locale()] : String(pair || '');
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
-  const t = (key, args = {}) => tr(window.LudiaCopy[key] || [key, key]).replace(/\{(\w+)\}/g, (_, k) => args[k] ?? k);
+  const t = window.App.i18n.t;
+  /* The name of a phase: rules, exercises or play. */
+  const phaseName = phase => t('ludia.' + phase);
   /* Games that have their own page under tools/<slug>/. Any other game is drawn by this script on the catalogue page. */
   const PAGES = {
     'tic-tac-toe': '/tools/tic-tac-toe/', 'connect-four': '/tools/connect-four/', battleship: '/tools/battleship/',
@@ -37,19 +39,19 @@
     if (id === 'domino') return '<div class="art-domino"><b>⠿<hr>⠛</b><b>⠛<hr>⠶</b></div>';
     return `<div class="art-chess ${id === 'checkers' ? 'art-checkers' : ''}"><div></div><b>${id === 'checkers' ? '●' : '♞'}</b><i>${id === 'checkers' ? '♛' : '♙'}</i></div>`;
   }
-  const chess = { id:'chess', title:window.LudiaCopy.chess, description:window.LudiaCopy.chessDesc, tag:window.LudiaCopy.chessTag, color:'lilac' };
+  const chess = { id:'chess', get title() { return t('chess'); }, get description() { return t('chessDesc'); }, get tag() { return t('chessTag'); }, color:'lilac' };
   function home() {
     const games = [...G.catalog.filter(g => g.lessons), chess];
     return `<section class="ludia-hero"><div><p class="eyebrow">${esc(t('welcome'))}</p><h1>${esc(t('tagline')).replace('\n','<br>')}</h1><p>${esc(t('intro'))}</p><span class="pace-pill">✦ ${esc(t('pace'))}</span></div><div class="hero-play" aria-hidden="true"><span class="hero-star">✦</span><div class="hero-tile tile-one">${illustration(games[0])}</div><div class="hero-tile tile-two">${illustration(chess)}</div><div class="hero-tile tile-three"><span>●</span><span>▲</span><span>■</span></div><span class="hero-orbit">＋</span></div></section><section aria-labelledby="games-title"><div class="ludia-section"><h2 id="games-title">${esc(t('choose'))}</h2><span class="catalog-count">${games.length}</span></div><div class="game-catalog">${games.map(g=>`<a class="game-card theme-${g.color}" href="${url(g.id)}"><div class="game-art" aria-hidden="true">${illustration(g)}</div><div class="game-card-copy"><span class="game-tag">${esc(tr(g.tag))}</span><h3>${esc(tr(g.title))}</h3><p>${esc(tr(g.description))}</p><span class="card-open">${esc(t('open'))}<span aria-hidden="true">↗</span></span>${g.lessons && count(g,'exercises') ? `<span class="card-progress">✓ ${esc(t('solved',{n:count(g,'exercises'),total:g.lessons.length}))}</span>`:''}</div></a>`).join('')}</div></section><p class="local-note">◈ ${esc(t('local'))}</p>`;
   }
   function overview(g) {
     const isChess = g.id === 'chess';
-    return `${back()}<section class="game-overview theme-${g.color}"><div class="overview-art" aria-hidden="true">${illustration(g)}</div><div><p class="eyebrow">${esc(tr(g.tag))}</p><h1>${esc(tr(g.title))}</h1><p>${esc(tr(g.description))}</p><span class="pace-pill">✦ ${esc(t('pace'))}</span></div></section><div class="phase-cards">${['rules','exercises','play'].map((phase,i)=>`<a class="phase-card" href="${isChess ? ['#learn','#exercise/all','#play'][i] : url(g.id,phase,phase === 'play' ? '' : 0)}"><span class="phase-number">${['▤','✦','▶'][i]}</span><h2>${esc(t(phase))}</h2><p>${esc(t(isChess && i<2 ? ['chessRules','chessExercises'][i] : ({rules:'ruleIntro',exercises:'exerciseIntro',play:'playIntro'})[phase]))}</p><span>${!isChess && i<2 ? esc(t(i===0?'read':'solved',{n:count(g,phase),total:g.lessons.length})):'→'}</span></a>`).join('')}</div>${isChess ? link(t('challenges'),'#minigames','secondary') : ''}`;
+    return `${back()}<section class="game-overview theme-${g.color}"><div class="overview-art" aria-hidden="true">${illustration(g)}</div><div><p class="eyebrow">${esc(tr(g.tag))}</p><h1>${esc(tr(g.title))}</h1><p>${esc(tr(g.description))}</p><span class="pace-pill">✦ ${esc(t('pace'))}</span></div></section><div class="phase-cards">${['rules','exercises','play'].map((phase,i)=>`<a class="phase-card" href="${isChess ? ['#learn','#exercise/all','#play'][i] : url(g.id,phase,phase === 'play' ? '' : 0)}"><span class="phase-number">${['▤','✦','▶'][i]}</span><h2>${esc(phaseName(phase))}</h2><p>${esc(t(isChess && i<2 ? ['chessRules','chessExercises'][i] : ({rules:'ruleIntro',exercises:'exerciseIntro',play:'playIntro'})[phase]))}</p><span>${!isChess && i<2 ? esc(t(i===0?'read':'solved',{n:count(g,phase),total:g.lessons.length})):'→'}</span></a>`).join('')}</div>${isChess ? link(t('challenges'),'#minigames','secondary') : ''}`;
   }
-  function phaseNav(g, phase) { return `<nav class="phase-tabs" aria-label="${esc(tr(g.title))}">${['rules','exercises','play'].map(p=>`<a href="${url(g.id,p,p==='play'?'':0)}" ${p===phase?'aria-current="page"':''}>${esc(t(p))}</a>`).join('')}</nav>`; }
+  function phaseNav(g, phase) { return `<nav class="phase-tabs" aria-label="${esc(tr(g.title))}">${['rules','exercises','play'].map(p=>`<a href="${url(g.id,p,p==='play'?'':0)}" ${p===phase?'aria-current="page"':''}>${esc(phaseName(p))}</a>`).join('')}</nav>`; }
   function curriculum(g, phase, raw) {
     const step = Math.max(0,Math.min(g.lessons.length,Number(raw)||0));
-    if (step === g.lessons.length) return `${back(g.id)}${phaseNav(g,phase)}<section class="complete ludia-complete"><div class="complete-icon" aria-hidden="true">✦</div><h1>${esc(t(phase==='rules'?'markRead':'done'))}</h1><p>${esc(t(phase==='rules'?'exerciseIntro':'doneText'))}</p><div class="actions">${link(t(phase==='rules'?'exercises':'play'),url(g.id,phase==='rules'?'exercises':'play',phase==='rules'?0:''))}${link(t('again'),url(g.id,'exercises',0),'secondary')}</div></section>`;
+    if (step === g.lessons.length) return `${back(g.id)}${phaseNav(g,phase)}<section class="complete ludia-complete"><div class="complete-icon" aria-hidden="true">✦</div><h1>${esc(t(phase==='rules'?'markRead':'done'))}</h1><p>${esc(t(phase==='rules'?'exerciseIntro':'doneText'))}</p><div class="actions">${link(phaseName(phase==='rules'?'exercises':'play'),url(g.id,phase==='rules'?'exercises':'play',phase==='rules'?0:''))}${link(t('again'),url(g.id,'exercises',0),'secondary')}</div></section>`;
     const lesson = g.lessons[step], key = g.id+'/'+step;
     if (!exercise || exercise.key!==key || exercise.phase!==phase) { exercise={key,phase,solved:false,help:false,feedback:'',state:lesson.setup ? G.copy(lesson.setup):null}; demo=false; selected=null; hintAction=null; }
     const isRule = phase==='rules';
