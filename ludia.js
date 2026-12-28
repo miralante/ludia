@@ -51,7 +51,7 @@
   function phaseNav(g, phase) { return `<nav class="phase-tabs" aria-label="${esc(tr(g.title))}">${['rules','exercises','play'].map(p=>`<a href="${url(g.id,p,p==='play'?'':0)}" ${p===phase?'aria-current="page"':''}>${esc(phaseName(p))}</a>`).join('')}</nav>`; }
   function curriculum(g, phase, raw) {
     const step = Math.max(0,Math.min(g.lessons.length,Number(raw)||0));
-    if (step === g.lessons.length) return `${back(g.id)}${phaseNav(g,phase)}<section class="complete ludia-complete"><div class="complete-icon" aria-hidden="true">✦</div><h1>${esc(t(phase==='rules'?'markRead':'done'))}</h1><p>${esc(t(phase==='rules'?'exerciseIntro':'doneText'))}</p><div class="actions">${link(phaseName(phase==='rules'?'exercises':'play'),url(g.id,phase==='rules'?'exercises':'play',phase==='rules'?0:''))}${link(t('again'),url(g.id,'exercises',0),'secondary')}</div></section>`;
+    if (step === g.lessons.length) return `${back(g.id)}${phaseNav(g,phase)}<section class="complete"><div class="complete-icon" aria-hidden="true">✦</div><h1>${esc(t(phase==='rules'?'markRead':'done'))}</h1><p>${esc(t(phase==='rules'?'exerciseIntro':'doneText'))}</p><div class="actions">${link(phaseName(phase==='rules'?'exercises':'play'),url(g.id,phase==='rules'?'exercises':'play',phase==='rules'?0:''))}${link(t('again'),url(g.id,'exercises',0),'secondary')}</div></section>`;
     const lesson = g.lessons[step], key = g.id+'/'+step;
     if (!exercise || exercise.key!==key || exercise.phase!==phase) { exercise={key,phase,solved:false,help:false,feedback:'',state:lesson.setup ? G.copy(lesson.setup):null}; demo=false; selected=null; hintAction=null; }
     const isRule = phase==='rules';
