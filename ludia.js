@@ -105,7 +105,7 @@
     if(!active) return false; const g=G.get(active.id), before=active.states.at(-1), next=g.move(before,action);
     if(!next) { message=t('invalid'); window.App.sound.play('error'); ctx.announce(message); renderLocal(); return false; }
     active.actions.push(G.copy(action)); active.states.push(next); hintAction=null; selected=null; message=''; persist();
-    if(g.status(next).ended) { if(g.status(next).winner===1&&active.options.partner!=='local'&&(g.players||g.id==='battleship'))window.App.achievements?.achieve('champion'); record(g.id,'matches','finished'); window.App.sound.play('success'); } else window.App.sound.play('move');
+    if(g.status(next).ended) { if(g.status(next).winner===1&&active.options.partner!=='local'&&(g.players||g.id==='battleship'))window.App.achievements?.won(); record(g.id,'matches','finished'); window.App.sound.play('success'); } else window.App.sound.play('move');
     renderLocal(action.at!==undefined?`[data-cell="${action.at}"]`:null); ctx.announce(window.LudiaStatus?.[g.id]?.(next,api)||statusText(g,next)); return true;
   }
   function schedule(g) {

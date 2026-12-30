@@ -22,6 +22,7 @@ var FILES = [
      sw-register (the PWA). */
   "./assets/js/locale-picker-config.js",
   "./assets/js/sw-register.js",
+  "./assets/js/achievements-engine.js",
   "./assets/js/achievements.js",
   "./assets/js/tool-page.js",
   "./tools/tic-tac-toe/",

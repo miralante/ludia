@@ -361,7 +361,7 @@
   }
   function gameFinished(status) {
     window.Ludia.record('chess', 'matches', 'finished');
-    if (status.reason === 'mate' && status.winner === 'w' && game.partner === 'computer') achievements.achieve('champion');
+    if (status.reason === 'mate' && status.winner === 'w' && game.partner === 'computer') achievements.won();
     achievements.sync();
   }
   function scheduleAI() {

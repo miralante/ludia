@@ -60,7 +60,7 @@
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "2f4f5416a5edd1f2ee674f8b462d584b1115cee4"
+      "id": "f1f90cb1845e4de4125f15abab00a5a7ee50d847"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "copy",
@@ -115,6 +115,11 @@
       "type": "copy",
       "from": "doc/templates/assets/css/suite-base.css",
       "id": "6d63785f107aacd8231e2fe61aed6c7ed996c65e"
+    },
+    "assets/js/achievements-engine.js": {
+      "type": "copy",
+      "from": "scripts/suite/achievements-engine.js",
+      "id": "e5605f52b66b8edb35a0d293cf423676d70478e5"
     },
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",

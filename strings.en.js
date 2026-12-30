@@ -675,8 +675,6 @@ window.App.i18n.register({
     "champion": {
       "text": "You beat Ludia",
       "desc": "Win a match against Ludia."
-    },
-    "locked": "Not yet",
-    "unlockedAt": "Unlocked on {date}"
+    }
   }
 }, 'en');

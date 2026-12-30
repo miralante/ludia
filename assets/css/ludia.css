@@ -105,7 +105,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .domino-chain { max-width: 100%; overflow-wrap: anywhere; }
   .match-tools { width: 100%; }
   .match-tools .button { flex: 1 1 42%; }
-}.achievement-badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px;border:2px solid var(--color-border);border-radius:16px;background:var(--color-bg)}.achievement-badge.locked{border-style:dashed}.achievement-badge.locked .achievement-badge-icon{filter:grayscale(1)}.achievement-badge.unlocked{border-color:var(--green);background:var(--green-light)}.achievement-badge-icon{font-size:1.8rem;line-height:1}.achievement-badge-name{font:800 .85rem/1.2 var(--heading)}.achievement-badge-desc{font-size:.72rem;line-height:1.35;color:var(--color-text-soft)}.achievement-badge-status{font-size:.68rem;font-weight:700;color:var(--green)}.achievement-badge.locked .achievement-badge-status{color:var(--color-text-soft)}
+}
 
 /* Page frame. The suite shell leaves the gutters of header, body and footer to
    .container, so the app sets the width and the side margins here. */

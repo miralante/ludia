@@ -163,7 +163,7 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 
 ### 5.6 Project-specific rules
 - **Adding a game.** Follow [`doc/en/adding-games.md`](doc/en/adding-games.md) (mirror [`doc/es/anadir-juegos.md`](doc/es/anadir-juegos.md)). A game needs its page under `tools/<slug>/`, its entry in `PAGES` in `ludia.js`, its files listed in `sw.js` `FILES`, and a `VERSION` bump. Every game has Rules, Exercises and Play.
-- **Achievements: a known deviation from B.7.** Ludia keeps its own achievement catalogue in `assets/js/achievements.js`, saved under the `ludia:achievements` key. It does not use the shared `ApptonomiaAchievements` engine, so the shared-engine bullet of B.7 does not apply yet; the rest of B.7 does. Ludia shows no stars, so B.6 does not apply.
+- **Achievements.** `assets/js/achievements.js` holds only Ludia's catalogue and rules, saved under the `ludia:achievements` key; storage and the notice come from the shared `assets/js/achievements-engine.js` (never edit that copy). Ludia shows no stars, so B.6 does not apply.
 - **Storage.** Use only `ludia:` localStorage keys.
 - **Privacy and audio.** No telemetry, accounts, remote voices, external fonts or remote chess engines. No narration. Game sounds are optional and off by default.
 - **Wording.** No clinical or audience labels in the public UI, metadata or READMEs (B.3).

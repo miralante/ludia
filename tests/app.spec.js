@@ -175,7 +175,17 @@ test('a new achievement is announced once, when the exercise that earns it ends'
   await page.reload();
   await page.locator('.course-answers button[data-ludia="answer"]').first().click();
   await expect(page.locator('.course-feedback.is-success')).toBeVisible();
-  await expect(notice).toHaveCount(0);
+  await expect(notice).toHaveText('');
+});
+
+test('two achievements earned before the next press share one notice', async ({ page }) => {
+  await page.goto('./?lang=es#ludia/tic-tac-toe/exercises/0');
+  await page.evaluate(() => {
+    window.App.achievements.won();
+    window.App.storage.write('progress', { exercises: { one: 'independent' } });
+    window.App.achievements.sync();
+  });
+  await expect(page.locator('#achievement-notice')).toHaveText('⭐ Nuevo logro: Ganas a Ludia. ⭐ Nuevo logro: Primer ejercicio.');
 });
 
 test('the data protection page changes language, its index included', async ({ page }) => {
