@@ -533,14 +533,6 @@ window.App.i18n.register({
   "footer": {
     "note": "An Apptonomia app."
   },
-  "privacy": {
-    "title": "Your data stays with you.",
-    "intro": "Ludia does not ask for your name or email.",
-    "storage": "It saves your progress and game only in this browser.",
-    "tracking": "It uses no cookies, ads, accounts or tracking.",
-    "reset": "You can delete your data in Settings.",
-    "link": "Privacy"
-  },
   "support": {
     "link": "Support guide"
   },

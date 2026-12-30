@@ -114,7 +114,7 @@
     "assets/css/suite-base.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/suite-base.css",
-      "id": "1faf7e1ca2925cd52338b49f79410a0ee8e76a76"
+      "id": "6d63785f107aacd8231e2fe61aed6c7ed996c65e"
     },
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",

@@ -136,7 +136,7 @@ async function setGear(page, { lang, size, contrast } = {}) {
       await page.locator('[data-setting="names"]').check();
       for (const width of [320, 375, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 });
-        for (const hash of ['home','learn','lesson/knight/1','lesson/board/2','practice','play','game','settings','privacy']) {
+        for (const hash of ['home','learn','lesson/knight/1','lesson/board/2','practice','play','game','settings']) {
           await page.goto(url + '?lang=' + lang + '#' + hash); await page.locator('main h1').waitFor();
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
           assert.equal(overflow, false, lang + ' ' + width + ' ' + hash + ' overflow');

@@ -116,7 +116,6 @@
       case 'play': stage.innerHTML = renderPlay(); break;
       case 'game': stage.innerHTML = game ? renderGame() : renderPlay(); scheduleAI(); break;
       case 'settings': stage.innerHTML = renderSettings(); break;
-      case 'privacy': stage.innerHTML = renderPrivacy(); break;
       default: stage.innerHTML = renderHome();
     }
     applySettings();
@@ -395,9 +394,6 @@
   }
   function renderSettings() {
     return `${breadcrumb()}<section class="settings-panel"><div class="page-intro"><h1>${esc(t('settings.title'))}</h1></div><label class="setting"><span>${esc(t('settings.pieceNames'))}</span><input type="checkbox" data-setting="names" ${settings.names ? 'checked' : ''}></label><label class="setting"><span>${esc(t('settings.sounds'))}</span><input type="checkbox" data-setting="sounds" ${settings.sounds ? 'checked' : ''}></label><div class="settings-data"><h2>${esc(t('settings.data'))}</h2>${button('settings.delete', 'delete-data', 'secondary')}</div></section>`;
-  }
-  function renderPrivacy() {
-    return `${breadcrumb()}<section class="settings-panel"><h1>${esc(t('privacy.title'))}</h1>${['intro', 'storage', 'tracking', 'reset'].map(key => `<p>${esc(t('privacy.' + key))}</p>`).join('')}${link('nav.settings', 'settings')}</section>`;
   }
   function showDialog(html) {
     clearTimeout(aiTimer); aiTimer = null; modalReturn = document.activeElement;
