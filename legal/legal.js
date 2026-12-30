@@ -9,6 +9,8 @@
     document.documentElement.lang = lang;
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = i18n.t(nodes[i].getAttribute('data-i18n'));
+    var labelled = document.querySelectorAll('[data-i18n-aria]');
+    for (var j = 0; j < labelled.length; j++) labelled[j].setAttribute('aria-label', i18n.t(labelled[j].getAttribute('data-i18n-aria')));
     document.title = i18n.t('legal.pageTitle');
   }
 

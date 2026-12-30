@@ -2,7 +2,9 @@
    Unlocked achievements are stored as { id: timestamp } under the 'ludia:achievements' key.
    Most achievements are derived from progress the app already saves ('ludia:progress' for
    chess and 'ludia:ludia-progress' for the other games), so sync() gives existing players
-   credit retroactively. The streak and wins are noticed at runtime by app.js and ludia.js. */
+   credit retroactively. The streak and wins are noticed at runtime by app.js and ludia.js.
+   An achievement earned while playing is announced once, in #achievement-notice; the ones
+   sync() derives silently when a page opens are not (suite policy, spec.md §2.6). */
 (function () {
   'use strict';
   const { storage, i18n } = window.App;
@@ -33,7 +35,46 @@
     if (done[id]) return false;
     done[id] = Date.now();
     storage.write(KEY, done);
+    if (!silent) queue(id);
     return true;
+  }
+
+  /* One neutral line for what was just earned. It stays until the next press or
+     screen change: never a timer that takes it away. */
+  let silent = false, pending = [], flushing = null;
+  function notice() {
+    let el = document.getElementById('achievement-notice');
+    if (!el) {
+      el = document.createElement('p');
+      el.id = 'achievement-notice';
+      el.className = 'achievement-notice';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function clearNotice() {
+    const el = document.getElementById('achievement-notice');
+    if (el) el.textContent = '';
+  }
+  /* A short wait groups the achievements of one action in one line and lets
+     screen readers notice the live region before its text arrives. */
+  function queue(id) {
+    pending.push(id);
+    clearTimeout(flushing);
+    notice();
+    flushing = setTimeout(() => {
+      notice().textContent = pending.map(item => i18n.t('achievement.new', { name: i18n.t('achievement.' + item + '.text') })).join(' ');
+      pending = [];
+    }, 150);
+  }
+  document.addEventListener('click', clearNotice, true);
+  window.addEventListener('hashchange', clearNotice);
+
+  /** sync() without announcing: credit for progress saved on an earlier visit. */
+  function syncSilently() {
+    silent = true;
+    try { sync(); } finally { silent = false; }
   }
 
   /** Derives achievements from saved progress. Safe to call often. */
@@ -64,7 +105,7 @@
   function missed() { streak = 0; }
 
   /** Forgets runtime counters (used after "Delete data"). */
-  function reset() { streak = 0; }
+  function reset() { streak = 0; pending = []; clearTimeout(flushing); clearNotice(); }
 
   /** Badge grid as an HTML string (list items). */
   function html() {
@@ -82,5 +123,5 @@
   /** Number of unlocked achievements in the catalog. */
   function count() { const done = unlocked(); return LIST.filter(a => done[a.id]).length; }
 
-  window.App.achievements = { list: LIST, unlocked, achieve, sync, solved, missed, reset, html, render, count };
+  window.App.achievements = { list: LIST, unlocked, achieve, sync, syncSilently, solved, missed, reset, html, render, count };
 }());

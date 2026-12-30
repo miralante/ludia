@@ -659,6 +659,7 @@ window.App.i18n.register({
     "local": "Your achievements are saved only in this browser."
   },
   "achievement": {
+    "new": "⭐ New achievement: {name}.",
     "firstExercise": {
       "text": "First exercise",
       "desc": "Solve your first exercise or challenge."

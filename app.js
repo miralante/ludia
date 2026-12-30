@@ -548,7 +548,7 @@
   window.addEventListener('offline', syncNotices); window.addEventListener('online', syncNotices);
   window.addEventListener('pagehide', () => { clearTimeout(aiTimer); sound.stop(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(aiTimer); sound.stop(); } else scheduleAI(); });
-  achievements.sync();
+  achievements.syncSilently();
   applySettings(); render(false);
   /* No service worker is registered here. This used to register
      "./sw-v10.js", a second copy of the worker that assets/js/sw-register.js

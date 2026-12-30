@@ -659,6 +659,7 @@ window.App.i18n.register({
     "local": "Tus logros se guardan solo en este navegador."
   },
   "achievement": {
+    "new": "⭐ Nuevo logro: {name}.",
     "firstExercise": {
       "text": "Primer ejercicio",
       "desc": "Resuelve tu primer ejercicio o reto."

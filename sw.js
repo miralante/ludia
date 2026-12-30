@@ -2,7 +2,7 @@
    registration scope. The server copy wins while online; the cache answers
    only when the network is unreachable. */
 'use strict';
-var VERSION = 'ludia-v150';
+var VERSION = 'ludia-v151';
 var FILES = [
   "./",
   "./app.js",

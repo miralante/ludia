@@ -164,3 +164,22 @@ test('the settings panel shows the piece names and can delete the saved data', a
   expect(keys).toEqual([]);
   expect(withoutInlineStyleViolations(errors)).toEqual([]);
 });
+
+test('a new achievement is announced once, when the exercise that earns it ends', async ({ page }) => {
+  await page.goto('./?lang=es#ludia/tic-tac-toe/exercises/0');
+  await page.locator('.course-answers button[data-ludia="answer"]').first().click();
+  const notice = page.locator('#achievement-notice');
+  await expect(notice).toHaveText('⭐ Nuevo logro: Primer ejercicio.');
+
+  // The next visit reads the saved progress again and says nothing.
+  await page.reload();
+  await page.locator('.course-answers button[data-ludia="answer"]').first().click();
+  await expect(page.locator('.course-feedback.is-success')).toBeVisible();
+  await expect(notice).toHaveCount(0);
+});
+
+test('the data protection page changes language, its index included', async ({ page }) => {
+  await page.goto('./legal/?lang=en');
+  await expect(page.locator('nav.index')).toHaveAttribute('aria-label', 'Contents of this page');
+  await expect(page.locator('#derechos h2')).toHaveText('Your rights and how to exercise them');
+});
